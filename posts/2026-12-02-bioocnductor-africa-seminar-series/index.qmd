@@ -1,7 +1,7 @@
 ---
 title: "Bioconductor Africa community and the 2026 seminar series"
 description: |
-  Highlights from the 2026 Bioconductor seminar series and community
+  Highlights from the 2026 Bioconductor Africa seminar series and community
 author:
   - name: Laurah Ondari
     url: https://github.com/Nyasita
