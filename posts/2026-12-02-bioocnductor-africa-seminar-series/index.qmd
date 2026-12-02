@@ -48,7 +48,7 @@ Across the 2026 seminar series, we attracted 684 unique registrants and 342 uniq
 
 Explore the geographical reach and participation across the 2026 seminar series in our interactive [Bioconductor Africa Observatory](https://mblue9.github.io/bioc-africa-observatory/).
 
-In August, we started collecting career-stage information to identify the audience that our sessions attracted. Each attendee was counted once using their most recent response where they registered for more than one session. Of the 153 attendees recorded between August and November, 125 were ECRs accounting for 77.6%. We categorised Early Career Researchers (ECRs) as individuals undertaking a Master's or PhD degree, postdoctoral researchers, recent PhD graduates, and junior research staff.
+In August, we started collecting career-stage information to identify the audience that our sessions attracted. Each attendee was counted once using their most recent response where they registered for more than one session. Of the 153 attendees recorded between August and November, 125 were ECRs accounting for 81.7%. We categorised Early Career Researchers (ECRs) as individuals undertaking a Master's or PhD degree, postdoctoral researchers, recent PhD graduates, and junior research staff.
 
 The breakdown of career stage among attendees who provided this information is as follows:
 
