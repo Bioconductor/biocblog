@@ -27,14 +27,14 @@ With the topics identified, we reached out to speakers and developers with exper
 Between April and November 2026, we delivered 12 seminars covering eight topics.
 The number of sessions for each topic is shown in parentheses:
 
-- [Introduction to Bioconductor (1)](https://youtu.be/ZbwOvgVTWF8?si=BU1qOziUa69tZkE9)
-- [Microbiome data analysis series (3)](https://youtu.be/7Y6E7g_Xx3U?si=uPpUEmDDYC4M19z1)
-- [CRISPR data analysis with Bioconductor (1)](https://youtu.be/rPRgX_2ezCA?si=4asQZBY6GAsLyrzB)
-- [GWAS data analysis (2)](https://youtu.be/AoRMlr5IRDU?si=F65W7F7TfRNmwf6h)
-- [Multiomics data integration with Bioconductor (1)](https://youtu.be/N2W3jobpAqM?si=DecB0tEXHF3AXMTR)
-- [Single-cell RNA-seq data analysis series (2)](https://youtu.be/6ANiy9PtKYc?si=7v34yAPeq5YKkgXo)
-- [How to develop and submit a Bioconductor package (1)](https://youtu.be/lixxfz8AiRs?si=t_lawbt9Icv9Y13F)
-- [Reproducible workflows with R/Bioconductor and Quarto (1)](https://youtu.be/gcgq3nw-S2s)
+- [Introduction to Bioconductor (1)](https://training.bioconductor.org/seminars/bioc-africa/index.html#introduction-to-bioconductor)
+- [Microbiome data analysis series (3)](https://training.bioconductor.org/seminars/bioc-africa/index.html#microbiome-analysis-series)
+- [CRISPR data analysis with Bioconductor (1)](https://training.bioconductor.org/seminars/bioc-africa/index.html#crispr-amplicon-sequencing-analysis-using-the-amplican-package)
+- [GWAS data analysis (2)](https://training.bioconductor.org/seminars/bioc-africa/index.html#gwas-data-analysis-series)
+- [Multiomics data integration with Bioconductor (1)](https://training.bioconductor.org/seminars/bioc-africa/index.html#multi-omics-data-integration-with-bioconductor)
+- [Single-cell RNA-seq data analysis series (2)](https://training.bioconductor.org/seminars/bioc-africa/index.html#single-cell-data-analysis-series)
+- [How to develop and submit a Bioconductor package (1)](https://training.bioconductor.org/seminars/bioc-africa/index.html#how-to-develop-and-submit-a-package-to-bioconductor)
+- [Reproducible workflows with R/Bioconductor and Quarto (1)](https://training.bioconductor.org/seminars/bioc-africa/index.html#reproducible-workflows-with-rbioconductor-and-quarto)
 
 ## Participation and community reach
 Across the 2026 seminar series, we attracted 684 unique registrants and 342 unique attendees identifiable by email address. Registrations came from 20 African countries and beyond. Encouragingly, 117 attendees (34.2%) returned for at least two sessions.
