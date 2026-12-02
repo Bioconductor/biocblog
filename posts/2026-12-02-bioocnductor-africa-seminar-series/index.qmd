@@ -111,7 +111,7 @@ ggplot(career_stage, aes(x = career_stage, y = percentage)) +
 ```
 
 ## What we learned 
-One thing that has worked particularly well for the series is allowing participants to shape the programme. Rather than deciding what topics we thought the community needed, we went back to the feedback from the 2025 workshops and used participants' suggestions to identify topics for the seminars. This appears to have helped generate interest in the series, and it is something we would like to continue doing.There was strong participation from countries where we held in-person workshops in 2025 suggesting that the seminar series is helping to build on the relationships established through those workshops
+One thing that has worked particularly well for the series is allowing participants to shape the programme. Rather than deciding what topics we thought the community needed, we went back to the feedback from the 2025 workshops and used participants' suggestions to identify topics for the seminars. This appears to have helped generate interest in the series, and it is something we would like to continue doing. There was strong participation from countries where we held in-person workshops in 2025 suggesting that the seminar series is helping to build on the relationships established through those workshops
 
 We have also tried to make sure that engagement does not end when a session ends. The mailing list keeps participants informed about upcoming sessions, while the Zulip channel provides a space for discussions and follow-up questions. We also collect feedback after every session, which helps us understand what worked and what could be improved.
 
