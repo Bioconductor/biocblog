@@ -52,7 +52,7 @@ In August, we started collecting career-stage information to identify the audien
 
 The breakdown of career stage among attendees who provided this information is as follows:
 
-```{r, echo=FALSE, message=FALSE}
+```{r career-stage-plot, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
 library(dplyr)
 
@@ -72,15 +72,13 @@ career_stage <- data.frame(
   people = c(36, 35, 34, 19, 11, 10, 10, 3, 2, 1),
   percentage = c(22.4, 21.7, 21.1, 11.8, 6.8, 6.2, 6.2, 1.9, 1.2, 0.6)
 )
-write.csv(
-  career_stage,
-  "career_stage.csv",
-  row.names = FALSE
-)
+
 # Order categories by percentage
 career_stage$career_stage <- factor(
   career_stage$career_stage,
-  levels = career_stage$career_stage[order(career_stage$percentage)]
+  levels = career_stage$career_stage[
+    order(career_stage$percentage)
+  ]
 )
 
 # Generate the bar graph
