@@ -37,9 +37,9 @@ The number of sessions for each topic is shown in parentheses:
 - [Reproducible workflows with R/Bioconductor and Quarto (1)](https://training.bioconductor.org/seminars/bioc-africa/index.html#reproducible-workflows-with-rbioconductor-and-quarto)
 
 ## Participation and community reach
-Across the 2026 seminar series, we attracted 684 unique registrants and 342 unique attendees identifiable by email address. Registrations came from 20 African countries and beyond. Encouragingly, 117 attendees (34.2%) returned for at least two sessions.
+Across the 2026 seminar series, we attracted 684 unique registrants and 342 unique attendees identifiable by email address. Registrations came from 20 African countries and beyond. 117 attendees (34.2%) returned for at least two sessions.
 
-![](media/biocafricafocus.png){.zoomable width="100%"}
+![Map showing the geographical distribution of seminar registrations across Africa](media/biocafricafocus.png){.zoomable width="100%"}
 <center>
 
 *Geographical distribution of registrations across Africa for the 2026 Bioconductor Africa seminar series.*
@@ -48,9 +48,9 @@ Across the 2026 seminar series, we attracted 684 unique registrants and 342 uniq
 
 Explore the geographical reach and participation across the 2026 seminar series in our interactive [Bioconductor Africa Observatory](https://mblue9.github.io/bioc-africa-observatory/).
 
-In August, we started collecting career-stage information to identify the audience that our sessions attracted. Each attendee was counted once using their most recent response where they registered for more than one session. Of the 153 attendees recorded between August and November, 125 were ECRs accounting for 81.7%. We categorised Early Career Researchers (ECRs) as individuals undertaking a Master's or PhD degree, postdoctoral researchers, recent PhD graduates, and junior research staff.
+In August, we started collecting career-stage information to identify the audience that our sessions attracted. Each attendee was counted once using their most recent response where they registered for more than one session. Of the 153 attendees who responded to our question about early-career researcher (ECR) status, 125 (81.7%) identified as ECRs.
 
-The breakdown of career stage among attendees who provided this information is as follows:
+The breakdown of career stage among the 161 attendees who provided this information is as follows:
 
 ```{r career-stage-plot, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -96,7 +96,7 @@ ggplot(career_stage, aes(x = career_stage, y = percentage)) +
     expand = expansion(mult = c(0, 0.02))
   ) +
   labs(
-    title = "Participants by Career Stage",
+    title = "Participants by career stage (n = 161)",
     x = NULL,
     y = "Percentage of participants"
   ) +
@@ -110,9 +110,9 @@ ggplot(career_stage, aes(x = career_stage, y = percentage)) +
 ```
 
 ## What we learned 
-One thing that has worked particularly well for the series is allowing participants to shape the programme. Rather than deciding what topics we thought the community needed, we went back to the feedback from the 2025 workshops and used participants' suggestions to identify topics for the seminars. This appears to have helped generate interest in the series, and it is something we would like to continue doing. There was strong participation from countries where we held in-person workshops in 2025 suggesting that the seminar series is helping to build on the relationships established through those workshops.
+One thing that has worked particularly well for the series is allowing participants to shape the programme. Rather than deciding what topics we thought the community needed, we went back to the feedback from the 2025 workshops and used participants' suggestions to identify topics for the seminars. This appears to have helped generate interest in the series, and it is something we would like to continue doing. There was strong participation from countries where we held in-person workshops in 2025, suggesting that the seminar series is helping to build on the relationships established through those workshops.
 
-We have also tried to make sure that engagement does not end when a session ends. The mailing list keeps participants informed about upcoming sessions, while the Zulip channel provides a space for discussions and follow-up questions. We also collect feedback after every session, which helps us understand what worked and what could be improved. Uploading the recordings on YouTube also ensures that members interested in the sessions but unable to attend in real time can catch up easily. Explore the Bioconductor Africa playlist [here](https://youtube.com/playlist?list=PLdl4u5ZRDMQQC8qWAmAtHvWF6iHHvBp6a&si=jJlQCHYraXncEEaG).
+We have also tried to make sure that engagement does not end when a session ends. The [Bioconductor Africa mailing list](https://training.bioconductor.org/seminars/bioc-africa/#stay-connected-with-bioconductor-africa) keeps participants informed about upcoming sessions, while the [Bioconductor Zulip](https://chat.bioconductor.org) channel, #bioc_africa, provides a space for discussions and follow-up questions. We also collect feedback after every session, which helps us understand what worked and what could be improved. Uploading the recordings on YouTube also ensures that members interested in the sessions but unable to attend in real time can catch up easily. Explore the Bioconductor Africa playlist [here](https://youtube.com/playlist?list=PLdl4u5ZRDMQQC8qWAmAtHvWF6iHHvBp6a&si=jJlQCHYraXncEEaG).
 
 Encouragingly, more than a third of identifiable attendees returned for at least two sessions. Given the diversity of topics covered, participants could engage with the sessions most relevant to their interests and learning needs. This is a positive foundation on which to build future community activities.
 
@@ -121,7 +121,7 @@ One area we would like to explore further is connecting the seminars to practica
 
 We already have a microbiome analysis workshop planned for 2027 in Addis Ababa, Ethiopia. This will provide an opportunity to build practical skills and extend learning beyond the seminar format.
 
-We would also like to build on the interest generated by the GWAS session, which was one of the most popular in the series, by organising a more practical training opportunity focused on GWAS analysis using Bioconductor. We have identified training partners including the International Institute of Tropical Agriculture (IITA) and African Plant Breeders Association (APBA) and are looking to tie some loose strings and secure some funding before we set this ball rolling.
+We would also like to build on the interest generated by the GWAS sessions, which were among the most popular in the series, by organising a more practical training opportunity focused on GWAS analysis using Bioconductor. We have identified training partners including the International Institute of Tropical Agriculture (IITA) and the African Plant Breeders Association (APBA) and are looking to tie up some loose ends and secure funding before we get the ball rolling.
 
 Looking further ahead, we are also interested in exploring the possibility of organising a **Bioconductor Africa conference**, funding and capacity permitting. While this is still an unexplored idea, there is considerable potential and interest in bringing the regional community together for a larger event focused on sharing research, showcasing local expertise, building collaborations and strengthening the Bioconductor ecosystem across Africa.
 
@@ -130,6 +130,7 @@ We are also keen to connect with more individuals and organisations working in t
 ## My journey from Bioconductor user to community contributor
 
 <img src="media/nyasita.jpg"
+     alt="Photo of Laurah Nyasita Ondari"
      style="float:right; width:40%; margin-left:20px; margin-bottom:10px;">
 
 <p>
