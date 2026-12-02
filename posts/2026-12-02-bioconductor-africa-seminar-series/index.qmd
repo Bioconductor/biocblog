@@ -1,0 +1,156 @@
+---
+title: "Bioconductor Africa community and the 2026 seminar series"
+description: 
+  Highlights from the 2026 Bioconductor Africa seminar series and community
+author:
+  - name: Laurah Ondari
+    url: https://github.com/Nyasita
+date: 2026-12-02
+image: "media/biocafricafocus.png"
+categories:
+  - Bioconductor Africa
+  - Capacity Building
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+
+
+In April 2026, [Bioconductor Africa](https://training.bioconductor.org/seminars/bioc-africa/index.html) launched a seminar series, building on the in-person workshops held in 2025 in [Nairobi, Kenya](https://blog.bioconductor.org/posts/2025-05-21-kenya-course/), [Addis Ababa, Ethiopia](https://blog.bioconductor.org/posts/2025-11-24-ethiopia-course/index.html), and [Abomey-Calavi, Benin](https://blog.bioconductor.org/posts/2025-12-11-benin-course/index.html).
+
+During the 2025 workshops, we covered the basics of R/Bioconductor and bulk RNA-seq analysis. In the feedback sessions, participants expressed interest in exploring more advanced topics. We used their suggestions to put together the Bioconductor Africa seminar series, covering topics ranging from single-cell RNA-seq analysis and GWAS to Bioconductor-specific sessions such as developing and submitting a package to Bioconductor.
+
+With the topics identified, we reached out to speakers and developers with experience in these areas to share their knowledge with the community. 
+
+## What we covered in 2026
+Between April and November 2026, we delivered 12 seminars covering eight topics.
+The number of sessions for each topic is shown in parentheses:
+
+- [Introduction to Bioconductor (1)](https://training.bioconductor.org/seminars/bioc-africa/index.html#introduction-to-bioconductor)
+- [Microbiome data analysis series (3)](https://training.bioconductor.org/seminars/bioc-africa/index.html#microbiome-analysis-series)
+- [CRISPR data analysis with Bioconductor (1)](https://training.bioconductor.org/seminars/bioc-africa/index.html#crispr-amplicon-sequencing-analysis-using-the-amplican-package)
+- [GWAS data analysis (2)](https://training.bioconductor.org/seminars/bioc-africa/index.html#gwas-data-analysis-series)
+- [Multiomics data integration with Bioconductor (1)](https://training.bioconductor.org/seminars/bioc-africa/index.html#multi-omics-data-integration-with-bioconductor)
+- [Single-cell RNA-seq data analysis series (2)](https://training.bioconductor.org/seminars/bioc-africa/index.html#single-cell-data-analysis-series)
+- [How to develop and submit a Bioconductor package (1)](https://training.bioconductor.org/seminars/bioc-africa/index.html#how-to-develop-and-submit-a-package-to-bioconductor)
+- [Reproducible workflows with R/Bioconductor and Quarto (1)](https://training.bioconductor.org/seminars/bioc-africa/index.html#reproducible-workflows-with-rbioconductor-and-quarto)
+
+## Participation and community reach
+Across the 2026 seminar series, we attracted 684 unique registrants and 342 unique attendees identifiable by email address. Registrations came from 20 African countries and beyond. 117 attendees (34.2%) returned for at least two sessions.
+
+![Map showing the geographical distribution of seminar registrations across Africa](media/biocafricafocus.png){.zoomable width="100%"}
+<center>
+
+*Geographical distribution of registrations across Africa for the 2026 Bioconductor Africa seminar series.*
+
+</center>
+
+Explore the geographical reach and participation across the 2026 seminar series in our interactive [Bioconductor Africa Observatory](https://mblue9.github.io/bioc-africa-observatory/).
+
+In August, we started collecting career-stage information to identify the audience that our sessions attracted. Each attendee was counted once using their most recent response where they registered for more than one session. Of the 153 attendees who responded to our question about early-career researcher (ECR) status, 125 (81.7%) identified as ECRs.
+
+The breakdown of career stage among the 161 attendees who provided this information is as follows:
+
+```{r career-stage-plot, echo=FALSE, message=FALSE, warning=FALSE}
+library(ggplot2)
+library(dplyr)
+
+career_stage <- data.frame(
+  career_stage = c(
+    "Master's student",
+    "PhD student",
+    "Research assistant, research officer or scientist",
+    "Undergraduate student",
+    "Lecturer, professor or principal investigator",
+    "Bioinformatics, data science or technical professional",
+    "Postdoctoral researcher",
+    "Other",
+    "Industry professional",
+    "Prefer not to say"
+  ),
+  people = c(36, 35, 34, 19, 11, 10, 10, 3, 2, 1),
+  percentage = c(22.4, 21.7, 21.1, 11.8, 6.8, 6.2, 6.2, 1.9, 1.2, 0.6)
+)
+
+# Order categories by percentage
+career_stage$career_stage <- factor(
+  career_stage$career_stage,
+  levels = career_stage$career_stage[
+    order(career_stage$percentage)
+  ]
+)
+
+# Generate the bar graph
+ggplot(career_stage, aes(x = career_stage, y = percentage)) +
+  geom_col(fill = "#377EB8", width = 0.7) +
+  geom_text(
+    aes(label = paste0(percentage, "%")),
+    hjust = -0.2,
+    size = 3.5
+  ) +
+  coord_flip() +
+  scale_y_continuous(
+    limits = c(0, 26),
+    breaks = seq(0, 25, 5),
+    expand = expansion(mult = c(0, 0.02))
+  ) +
+  labs(
+    title = "Participants by career stage (n = 161)",
+    x = NULL,
+    y = "Percentage of participants"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(face = "bold", size = 14),
+    axis.text.y = element_text(size = 10),
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank()
+  )
+```
+
+## What we learned 
+One thing that has worked particularly well for the series is allowing participants to shape the programme. Rather than deciding what topics we thought the community needed, we went back to the feedback from the 2025 workshops and used participants' suggestions to identify topics for the seminars. This appears to have helped generate interest in the series, and it is something we would like to continue doing. There was strong participation from countries where we held in-person workshops in 2025, suggesting that the seminar series is helping to build on the relationships established through those workshops.
+
+We have also tried to make sure that engagement does not end when a session ends. The [Bioconductor Africa mailing list](https://training.bioconductor.org/seminars/bioc-africa/#stay-connected-with-bioconductor-africa) keeps participants informed about upcoming sessions, while the [Bioconductor Zulip](https://chat.bioconductor.org) channel, #bioc_africa, provides a space for discussions and follow-up questions. We also collect feedback after every session, which helps us understand what worked and what could be improved. Uploading the recordings on YouTube also ensures that members interested in the sessions but unable to attend in real time can catch up easily. Explore the Bioconductor Africa playlist [here](https://youtube.com/playlist?list=PLdl4u5ZRDMQQC8qWAmAtHvWF6iHHvBp6a&si=jJlQCHYraXncEEaG).
+
+Encouragingly, more than a third of identifiable attendees returned for at least two sessions. Given the diversity of topics covered, participants could engage with the sessions most relevant to their interests and learning needs. This is a positive foundation on which to build future community activities.
+
+## What’s next?
+One area we would like to explore further is connecting the seminars to practical training opportunities. The seminars provide a good introduction to different topics, but there is also a need for opportunities to work through these topics in more depth and apply what has been presented.
+
+We already have a microbiome analysis workshop planned for 2027 in Addis Ababa, Ethiopia. This will provide an opportunity to build practical skills and extend learning beyond the seminar format.
+
+We would also like to build on the interest generated by the GWAS sessions, which were among the most popular in the series, by organising a more practical training opportunity focused on GWAS analysis using Bioconductor. We have identified training partners including the International Institute of Tropical Agriculture (IITA) and the African Plant Breeders Association (APBA) and are looking to tie up some loose ends and secure funding before we get the ball rolling.
+
+Looking further ahead, we are also interested in exploring the possibility of organising a **Bioconductor Africa conference**, funding and capacity permitting. While this is still an unexplored idea, there is considerable potential and interest in bringing the regional community together for a larger event focused on sharing research, showcasing local expertise, building collaborations and strengthening the Bioconductor ecosystem across Africa.
+
+We are also keen to connect with more individuals and organisations working in this space, and are always open to new collaborations. If you are interested in working together, sharing experiences or contributing to these efforts, please do reach out.
+
+## My journey from Bioconductor user to community contributor
+
+<img src="media/nyasita.jpg"
+     alt="Photo of Laurah Nyasita Ondari"
+     style="float:right; width:40%; margin-left:20px; margin-bottom:10px;">
+
+<p>
+My journey with Bioconductor began a few years ago as a user of its packages while pursuing my master's degree. At the time, I was primarily interested in the tools and what they could help me achieve in my research. In 2025, after becoming a certified Carpentries instructor in 2024, I joined the team of instructors for the [Bioconductor workshop in Nairobi](https://blog.bioconductor.org/posts/2025-05-21-kenya-course/). This was one of my first opportunities to contribute to the community beyond using its software.
+My formal involvement with the Bioconductor engagement team began in September 2025, when I attended EuroBioC2025 and gave a short talk highlighting the work Bioconductor was beginning to establish across the African continent. In November 2025, I travelled to Benin, where I supported the in-person Bioconductor workshop, taking on communications responsibilities as well as being a classroom helper. 
+</p>
+
+<p>
+Since then, my involvement has grown considerably. I have been contributing to the social media and communications strategy while also taking a leading role in coordinating the Bioconductor Africa Seminar Series. I coordinate the logistics, reach out to speakers and developers, create visual communications and promotional materials, develop social media schedules, curate the Bioconductor Africa newsletter, set up collaborative session notes on Framapad, and facilitate the seminars. It is work that requires a combination of organisation, creativity, communication and collaboration.
+I am particularly grateful to **Maria Doyle**, Bioconductor Community Manager, and **Trushar Shah**, my supervisor at the International Institute of Tropical Agriculture (IITA), for their guidance, encouragement and support. Their willingness to offer advice and create opportunities has been an important part of this journey.
+
+Beyond Bioconductor, I am also part of the Training Working Group of the [African Bioinformatics Institute](https://bioinformaticsinstitute.africa/). This involvement is important to me because I want to see African bioinformatics initiatives working together, sharing knowledge and building on one another's efforts rather than operating in silos.
+
+Today, the Bioconductor Africa community has approximately 400 email subscribers, alongside active members on Zulip. Our seminar series has also attracted registrations from researchers in 20 countries in Africa. My ambition is to see Bioconductor establish a presence in every African country. As an open-source platform for biological data analysis, Bioconductor has an incredible wealth of software, learning resources and an international community that researchers across the continent can benefit from. But I also want to see African researchers move beyond being users of these resources to becoming active contributors to the ecosystem and, ultimately, to the global scientific knowledge base.
+
+</p>
+
+<div style="clear:both;"></div>
+
+## Acknowledgements
+We would like to thank our seminar speakers for generously sharing their time and expertise, and our participants for their engagement and feedback.
+The seminar series and my internship were supported in part through the [Delivering High-Quality Bioconductor Training for a Worldwide Community project](https://blog.bioconductor.org/posts/2024-07-12-czi-eoss6-grants/), funded by a grant from the Chan Zuckerberg Initiative DAF, an advised fund of Silicon Valley Community Foundation.
+
