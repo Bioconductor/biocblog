@@ -19,7 +19,7 @@ author:
     url: http://linkedin.com/in/dorcas-omonigbehin-9616a0197
   - name: Anne-Marie Sharp
     url: http://linkedin.com/in/anne-mariesharp
-date: 2026-12-21
+date: "2026-12-15"
 categories:
   - Outreachy
   - open science
