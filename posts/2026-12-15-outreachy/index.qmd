@@ -216,4 +216,4 @@ The BugSigDB Help pages will walk you through it: [https://bugsigdb.org/Help:Con
 
 To see what past Outreachy interns accomplished with Bioconductor, visit the [Bioconductor blog](https://blog.bioconductor.org/index.html#category=Outreachy).
 
-We hope to see you in the next Outreachy contribution cycle, which is expected to open in February 2027!
+Thinking of applying for the May 2027 Outreachy round? Initial applications usually open in February, with the contribution period starting in March. Keep an eye on the [Outreachy website](https://www.outreachy.org/apply/) for confirmed dates. We hope to see you there!
