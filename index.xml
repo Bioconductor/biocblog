@@ -10,7 +10,190 @@
 <atom:link href="https://blog.bioconductor.org/index.xml" rel="self" type="application/rss+xml"/>
 <description>A blog for the Bioconductor community!</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Making the Most of Your Outreachy Contribution Phase: Lessons from BugSigDB Interns</title>
+  <dc:creator>Svetlana Ugarcina Perovic</dc:creator>
+  <dc:creator>Chioma Oselu</dc:creator>
+  <dc:creator>Peace Daniel</dc:creator>
+  <dc:creator>Kate Rasheed</dc:creator>
+  <dc:creator>Tosin Adeshile</dc:creator>
+  <dc:creator>Firdaws Lamidi</dc:creator>
+  <dc:creator>Dorcas Omonigbehin</dc:creator>
+  <dc:creator>Anne-Marie Sharp</dc:creator>
+  <link>https://blog.bioconductor.org/posts/2026-12-15-outreachy/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>The complexity and diversity of microbiome research make it difficult to consolidate and evaluate existing knowledge. <a href="https://bugsigdb.org">BugSigDB</a> is an open-source, open-science platform built on MediaWiki, the same technology that powers Wikipedia. It records the key metadata and microbial signatures reported in published microbiome studies in a standardized way, so that findings can be compared across studies.</p>
+<p>BugSigDB is maintained by a global network of hundreds of curators. Among them are contributors and interns who joined the project through <a href="https://bioconductor.org/">Bioconductor’s</a> participation in <a href="https://www.outreachy.org">Outreachy</a>, a program that provides paid, remote internships in open source and open science to people who face systemic bias or are underrepresented in the tech industry. Outreachy pairs interns with mentors from participating projects, giving them hands-on experience while helping the projects grow. For BugSigDB, this strengthens both the quality of the curated data and the diversity of the community behind it.</p>
+<p>For applicants, the contribution phase is the first step into this community. Because the phase is demanding and many of its challenges are avoidable, we asked our past interns and current mentors to share what they wished they had known at the start. Their lessons, collected below, offer practical guidance for making the most of it.</p>
+</section>
+<section id="understanding-the-outreachy-contribution-phase" class="level2">
+<h2 class="anchored" data-anchor-id="understanding-the-outreachy-contribution-phase">Understanding the Outreachy Contribution Phase</h2>
+<p>By <a href="http://linkedin.com/in/chioma-onyido">Chioma Oselu</a></p>
+<p>The <a href="https://www.outreachy.org/docs/applicant/#application-prep">Outreachy contribution phase</a> is a four-week, hands-on period in which you learn by doing. You curate published studies for the Microbiome Study Curation Project (BugSigDB) and work within the Bioconductor community. Applicants curate papers, review one another’s work and take part in discussions, while mentors observe how efficiently and consistently each person contributes, how they learn, how they take feedback and how they work with others.</p>
+<p>Every signature you curate becomes part of a public resource that researchers use to compare and analyze microbiome findings, so getting each detail right is essential. A good curator approaches each study with patience, precision and curiosity, and asks questions, especially when a paper reports complex metadata or data.</p>
+<p>Many contributors struggle with the same parts of this phase. In the following sections, we discuss:</p>
+<ol type="1">
+<li><strong>Quality over quantity:</strong> reading one paper at a time, covering every section and curating it accurately</li>
+<li><strong>Collaboration:</strong> communicating clearly with your assigned curation partner and supporting fellow contributors</li>
+<li><strong>Peer review:</strong> giving precise and thoughtful reviews and seeking them for your work</li>
+<li><strong>Receiving and applying feedback:</strong> reading corrections closely and applying them precisely</li>
+<li><strong>Communication and community participation:</strong> joining discussions on Zulip and engaging respectfully</li>
+<li><strong>Time management and commitment:</strong> planning your contributions and keeping your workload realistic</li>
+</ol>
+</section>
+<section id="quality-over-quantity" class="level2">
+<h2 class="anchored" data-anchor-id="quality-over-quantity">Quality Over Quantity</h2>
+<p>By <a href="http://linkedin.com/in/this-is-peace-daniel">Peace Daniel</a></p>
+<p>A common mistake contributors make is thinking that more is better. Not in this case. Open source and open science rely on collaboration and make knowledge, software and research transparent, free and accessible. The focus should be on producing accurate, high-quality contributions rather than accumulating numbers.</p>
+<p>BugSigDB mentors look at five key areas when reviewing a curated paper:</p>
+<ul>
+<li><strong>Study design:</strong> This part can be tricky, so read thoroughly, consult the <a href="https://bugsigdb.org/Help:Study_Design">Study Design help page</a> and ask the community when unsure. Supplementary materials, methods and results often hold the clues you need.</li>
+<li><strong>Statistical methods:</strong> Pay attention to the statistical tests, <a href="https://peace-daniel.hashnode.dev/series-1-what-is-curatable">data transformations</a>, sequencing details, multiple hypothesis testing (MHT), and significance thresholds, which can differ per comparison.</li>
+<li><strong>Total experiment count:</strong> Curate all significant <a href="https://bugsigdb.org/Curation_Policy#Experiment">comparisons</a> from figures, tables and/or text without irrelevant experiments.</li>
+<li><strong>Signature entry and source:</strong> Record <a href="https://bugsigdb.org/Curation_Policy#Add_a_new_Signature">signatures</a> correctly. Increased ones are enriched in group 1 (cases), decreased ones in group 0 (reference).</li>
+<li><strong>Use of NCBI Taxonomy Browser:</strong> Enter taxa carefully. Read the <a href="https://peace-daniel.hashnode.dev/series-5-resolving-taxa-in-bugsigdb">blog</a> on resolving taxa, search on <a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/browser/">NCBI</a>, and google for alternative names.</li>
+</ul>
+<section id="what-you-should-do" class="level3">
+<h3 class="anchored" data-anchor-id="what-you-should-do">What you should do</h3>
+<ul>
+<li>Study a reviewed curation and read the <a href="https://bugsigdb.org/Curation_Policy">curation policy</a>.</li>
+<li>Download, read and highlight the paper.</li>
+<li>Note the statistical methods, figure or table sources, and expected taxa count per signature for each experiment.</li>
+<li>Enter each experiment carefully, rechecking the details.</li>
+<li>Compare your curation against each experiment and its signature count.</li>
+<li>Write down any doubts and ask the community in a concise way.</li>
+<li>Request peer review before submitting your work for mentor feedback.</li>
+</ul>
+</section>
+<section id="what-you-should-avoid" class="level3">
+<h3 class="anchored" data-anchor-id="what-you-should-avoid">What you should avoid</h3>
+<ul>
+<li>Don’t rush. The contribution phase is not a test of speed.</li>
+<li>Don’t record to BugSigDB before identifying and checking the relevant details.</li>
+<li>Don’t assume what the authors have not stated.</li>
+<li>Don’t curate multiple papers at once.</li>
+<li>Don’t stay silent when in doubt.</li>
+</ul>
+</section>
+<section id="why-it-matters" class="level3">
+<h3 class="anchored" data-anchor-id="why-it-matters">Why it matters</h3>
+<p>BugSigDB is only as useful as its data. One incorrectly entered taxon or reversed signature direction can mislead researchers. When your curations are careful, volunteer mentors spend less time on corrections and more time helping you improve.</p>
+</section>
+</section>
+<section id="collaboration" class="level2">
+<h2 class="anchored" data-anchor-id="collaboration">Collaboration</h2>
+<p>By <a href="http://linkedin.com/in/kate-rasheed-87a02b1a3">Kate Rasheed</a></p>
+<p>Are you familiar with the saying, “Teamwork makes the dream work?”</p>
+<p>This is what BugSigDB represents: a community working together to curate a standardized database of microbiome studies.</p>
+<p>A community is built through togetherness, not in isolation. This is collaboration, an essential value in BugSigDB. No one has perfect knowledge of curating or reviewing articles. When one person brings their knowledge and another brings theirs, together they build a wealth of knowledge.</p>
+<p>Having another pair of eyes review your study can reveal details that might otherwise be missed. When working with one or more contributors on a study, make an effort to communicate, share your findings and discuss uncertainties rather than working in isolation.</p>
+<p>As a past intern, I was privileged to collaborate with Aleru Divine, Mildred Anashie, Tosin Adeshile, among others. These amazing contributors opened my eyes to a deeper understanding of microbiomes.</p>
+<p>For example, I knew p-values were important, but I never understood what they represented until I reviewed a study curated by Aleru Divine. I came across p-values in exponential notation with negative exponents. I told the curator that the p-values were “negative”, assuming that negative exponents meant negative p-values.</p>
+<p>Divine clarified why this was not the case (see the <a href="https://github.com/waldronlab/BugSigDBcuration/issues/476">GitHub issue</a>). Upon further research, I discovered that a p-value, or probability value, falls between 0 and 1. This was a huge discovery for me as a non-science person. Collaboration made this happen!</p>
+<p>Collaboration does not make you appear unknowledgeable; it shows that you are a team player willing to work with others to achieve the community’s goals.</p>
+<p>When you think of collaboration, think of a football pitch. Every player plays their role excellently while working with others to achieve the common goal of winning.</p>
+<p>Always remember that your goal should not be to outshine others but to shine where you are. Make efforts to contribute, both personally and collaboratively, towards the community’s goals.</p>
+<p>As you collaborate, be ready to learn, communicate and accept corrections.</p>
+</section>
+<section id="peer-review-giving-constructive-and-effective-reviews" class="level2">
+<h2 class="anchored" data-anchor-id="peer-review-giving-constructive-and-effective-reviews">Peer Review: Giving Constructive and Effective Reviews</h2>
+<p>By <a href="http://linkedin.com/in/tosin-adeshile-b69767179">Tosin Adeshile</a></p>
+<p>Peer review is an important part of the BugSigDB curation process. It allows contributors to examine one another’s work, identify possible errors or inconsistencies, and improve the quality of curations before they are submitted for final review by mentors.</p>
+<p>Peer review is not about finding fault or proving that someone is wrong. It is an opportunity to learn from one another, share knowledge and develop a better understanding of the curation process. You do not have to be an expert or know everything before you can review another contributor’s work. What matters is your willingness to read critically, pay attention to details and communicate your observations constructively. Your peer review work is recognized as a contribution and is assessed by mentors.</p>
+<section id="conducting-peer-reviews" class="level3">
+<h3 class="anchored" data-anchor-id="conducting-peer-reviews">Conducting peer reviews</h3>
+<ul>
+<li>When a contributor shares their article and BugSigDB curation on Zulip, take the time to examine the work and offer a review where possible.</li>
+<li>Read the article carefully and compare the reported findings with the information entered into BugSigDB. Pay attention to the study design, participant groups, comparisons, reported taxa, directions of change and associated metadata.</li>
+<li>Check that the curation is consistent with the current BugSigDB <a href="https://bugsigdb.org/Curation_Policy">curation policy</a>, keeping in mind that guidelines may be updated over time.</li>
+<li>Be objective. Distinguish between what the article actually reports and what you might expect based on your existing knowledge.</li>
+<li>When pointing out possible errors, explain your reasoning and, where possible, refer to the relevant section of the article or curation policy.</li>
+<li>Be polite, clear and constructive. Ask questions when something is unclear rather than making assumptions about another contributor’s decisions.</li>
+</ul>
+</section>
+<section id="why-it-matters-1" class="level3">
+<h3 class="anchored" data-anchor-id="why-it-matters-1">Why it matters</h3>
+<p>Peer review promotes collaboration, knowledge sharing and accountability among contributors. It helps identify errors that might otherwise go unnoticed, encourages consistency in how studies are curated and provides opportunities to learn from different perspectives. Ultimately, effective peer review contributes to more accurate, reliable and consistent <a href="https://bugsigdb.org/">BugSigDB</a> entries.</p>
+</section>
+</section>
+<section id="receiving-and-applying-feedback" class="level2">
+<h2 class="anchored" data-anchor-id="receiving-and-applying-feedback">Receiving and Applying Feedback</h2>
+<p>By <a href="https://www.linkedin.com/in/firdaws-lamidi-840b57200/">Firdaws Lamidi</a></p>
+<p>Receiving and applying feedback is an essential part of contributing to BugSigDB. Beyond the quality of your curations, how you communicate and respond to feedback matters. Mentors also take note of this.</p>
+<section id="what-applicants-should-understand" class="level3">
+<h3 class="anchored" data-anchor-id="what-applicants-should-understand">What applicants should understand</h3>
+<p>Once the ‘needs review’ label is added to your GitHub issue, your curation is in the review queue, so be patient and avoid repeatedly requesting reviews or sending reminders.</p>
+</section>
+<section id="what-you-should-do-1" class="level3">
+<h3 class="anchored" data-anchor-id="what-you-should-do-1">What you should do</h3>
+<ul>
+<li>Read feedback carefully and cross-check suggested corrections against your curation, the original research paper and the BugSigDB <a href="https://bugsigdb.org/Curation_Policy">curation policy</a>.</li>
+<li>If you are unsure about a correction, ask a peer or bring your questions to office hours.</li>
+<li>Implement confirmed corrections carefully, especially when adding or removing signatures, to avoid undoing previously correct work.</li>
+<li>Before requesting another review, revisit every comment to ensure all corrections have been addressed.</li>
+<li>It is okay to disagree with a mentor. However, explain your reasoning politely and support it with evidence.</li>
+</ul>
+</section>
+<section id="what-you-should-avoid-1" class="level3">
+<h3 class="anchored" data-anchor-id="what-you-should-avoid-1">What you should avoid</h3>
+<p>Do not argue, become defensive, communicate disrespectfully, ignore feedback or implement corrections blindly. Do not message mentors directly. Keeping all communication open and visible helps everyone learn from it.</p>
+</section>
+<section id="why-it-matters-2" class="level3">
+<h3 class="anchored" data-anchor-id="why-it-matters-2">Why it matters</h3>
+<p>Your ability to accept constructive criticism, communicate respectfully and collaborate with mentors and peers is also assessed during the Outreachy selection process. Interactions on GitHub, Zulip and office hours demonstrate your approach to teamwork.</p>
+<p>Remember, the goal is not just to get your curations approved but to become a better, more independent curator and reliable team player.</p>
+</section>
+</section>
+<section id="communication-and-community-participation" class="level2">
+<h2 class="anchored" data-anchor-id="communication-and-community-participation">Communication and Community Participation</h2>
+<p>By <a href="http://linkedin.com/in/dorcas-omonigbehin-9616a0197">Dorcas Omonigbehin</a></p>
+<p>The BugSigDB Outreachy contribution phase is not just about completing tasks. It is also an opportunity to learn, build relationships and become part of a community. How you communicate and interact with others is just as important as the contributions you make.</p>
+<p>Make good use of Zulip! Ask questions when you need clarification, but take time to read the documentation and previous discussions before asking. Engage with fellow contributors, share what you have learned and offer help where you can.</p>
+<p>Applicants may also find it useful to document their journey by sharing weekly achievements, challenges and lessons learned on LinkedIn or other social media platforms. This can be an opportunity to practice communicating scientific work to a wider audience. Be short and straight to the point, and when posting imagine that your reader might want to apply for the next Outreachy round.</p>
+<p>Be mindful of how you communicate. Treat fellow contributors and mentors with respect, even when you disagree or receive corrections. Remember that mentors are volunteers who dedicate their time to helping you learn.</p>
+<p>Also, avoid spreading yourself too thin by contributing to several Outreachy projects at once. You may end up being present everywhere but actively involved nowhere.</p>
+<p>Ultimately, meaningful community participation is about being consistent, respectful, willing to learn and genuinely interested in contributing beyond the goal of getting selected.</p>
+</section>
+<section id="time-management-and-commitment" class="level2">
+<h2 class="anchored" data-anchor-id="time-management-and-commitment">Time Management and Commitment</h2>
+<p>By <a href="http://linkedin.com/in/anne-mariesharp">Anne-Marie Sharp</a></p>
+<p>The Outreachy contribution phase requires time, deliberate effort and consistency.</p>
+<p>It’s important to understand that becoming proficient in curation takes practice. You cannot rush the learning process or expect to improve without investing time.</p>
+<p>It’s useful to learn how to navigate the different platforms (Zulip, GitHub, BugSigDB website) across different devices (e.g.&nbsp;phone, laptop, tablet) so that not having access to a particular device does not unnecessarily interrupt your participation. If convenient, turn on notifications so you don’t miss important updates. Collaboration depends on contributors being available and dependable.</p>
+<p>Most importantly, remain consistent throughout the contribution phase. Plan your workload realistically and follow through on commitments. Do not start enthusiastically only to become inactive after the first week or two.</p>
+<p>And please be truthful in your interactions, your representations of your work and experience, and the information you provide about yourself. Do not attempt to mislead mentors or other contributors to gain an advantage during the contribution phase.</p>
+<p>The contribution phase is an opportunity to demonstrate your abilities and character, and dishonesty will undermine the trust required to work effectively within an open source community.</p>
+<p>Remember that consistent effort, improvement and a willingness to learn will take you further than occasional bursts of activity. Don’t forget to rest well, too. It keeps your energy and focus steady over time.</p>
+</section>
+<section id="get-involved" class="level2">
+<h2 class="anchored" data-anchor-id="get-involved">Get Involved</h2>
+<p><strong>Want to learn more about the project, ask questions, or meet the community?</strong><br>
+Join the #bugsigdb channel in the Bioconductor Zulip workspace: <a href="https://chat.bioconductor.org/">https://chat.bioconductor.org/</a>.</p>
+<p><strong>Ready to start curating?</strong><br>
+The BugSigDB Help pages will walk you through it: <a href="https://bugsigdb.org/Help:Contents">https://bugsigdb.org/Help:Contents</a></p>
+<p>To see what past Outreachy interns accomplished with Bioconductor, visit the <a href="https://blog.bioconductor.org/index.html#category=Outreachy">Bioconductor blog</a>.</p>
+<p>Thinking of applying for the May 2027 Outreachy round? Initial applications usually open in February, with the contribution period starting in March. Keep an eye on the <a href="https://www.outreachy.org/apply/">Outreachy website</a> for confirmed dates. We hope to see you there!</p>
+
+
+</section>
+
+<p>
+© 2026 Bioconductor. Content is published under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons CC-BY-4.0 License</a> for the text and <a href="https://opensource.org/licenses/BSD-3-Clause">BSD 3-Clause License</a> for any code. | <a href="https://www.r-bloggers.com">R-Bloggers</a>
+</p> ]]></description>
+  <category>Outreachy</category>
+  <category>open science</category>
+  <guid>https://blog.bioconductor.org/posts/2026-12-15-outreachy/</guid>
+  <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://blog.bioconductor.org/posts/2026-12-15-outreachy/media/bugsigdb-logo.png" medium="image" type="image/png" height="135" width="135"/>
+</item>
 <item>
   <title>Bioconductor Africa community and the 2026 seminar series</title>
   <dc:creator>Laurah Ondari</dc:creator>
@@ -170,7 +353,7 @@ My journey with Bioconductor began a few years ago as a user of its packages whi
 </section>
 <section id="how-the-translation-system-works" class="level2">
 <h2 class="anchored" data-anchor-id="how-the-translation-system-works">How the translation system works</h2>
-<div id="fig-translation-workflow" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Workflow diagram: English lesson prose either reuses matching translation memory or is translated locally by PLaMo using a glossary and context. Protected code and lesson markup bypass generation. The reassembled lessons undergo structure checks, community review and a build. Reviewed corrections are saved to translation memory." data-fig-align="center">
+<div id="fig-translation-workflow" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Workflow diagram: English lesson prose either reuses matching translation memory or is translated locally by PLaMo using a glossary and context. Protected code and lesson markup bypass generation. The reassembled lessons undergo structure checks, community review and a build. Reviewed corrections are saved to translation memory.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-translation-workflow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="https://blog.bioconductor.org/posts/2026-11-13-ai-translation/translation-workflow.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Workflow diagram: English lesson prose either reuses matching translation memory or is translated locally by PLaMo using a glossary and context. Protected code and lesson markup bypass generation. The reassembled lessons undergo structure checks, community review and a build. Reviewed corrections are saved to translation memory." width="1200">
@@ -1410,116 +1593,6 @@ font-style: inherit;">--alpha</span> 0.05</span></code></pre></div></div>
   <guid>https://blog.bioconductor.org/posts/2026-08-21-biocjobs/</guid>
   <pubDate>Fri, 21 Aug 2026 00:00:00 GMT</pubDate>
   <media:content url="https://blog.bioconductor.org/posts/2026-08-21-biocjobs/biocjobs-targets.jpg" medium="image" type="image/jpeg" height="76" width="144"/>
-</item>
-<item>
-  <title>Introducing the Bioconductor Student-ECR Council</title>
-  <dc:creator>Carissa Chen</dc:creator>
-  <dc:creator>Guillaume Deflandre</dc:creator>
-  <dc:creator>Jasper Spitzer</dc:creator>
-  <dc:creator>Sophie-Marie Wind</dc:creator>
-  <link>https://blog.bioconductor.org/posts/2026-08-06-student-ecr-intro/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-<section id="announcing-the-bioconductor-student-ecr-council" class="level2">
-<h2 class="anchored" data-anchor-id="announcing-the-bioconductor-student-ecr-council">Announcing the Bioconductor Student-ECR Council</h2>
-<p>From an idea that hatched during the EuroBioC2026 Birds of a Feather session, we are super excited to announce the formation of the <a href="https://workinggroups.bioconductor.org/currently-active-working-groups-committees.html#early-career-council">Student-ECR Council</a>!</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://blog.bioconductor.org/posts/2026-08-06-student-ecr-intro/student-ecr-logo.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Student-ECR Council logo featuring symbols of mentorship, community, events, networking, and career development within Bioconductor." width="250"></p>
-</figure>
-</div>
-<p>As a newly established Council, we aim to support <strong>students and early-career researchers (ECRs)</strong> in the Bioconductor community by providing a platform that brings together <strong>developers and data scientists</strong> through mentorship, networking, and professional development opportunities.</p>
-</section>
-<section id="meet-the-council-members" class="level2">
-<h2 class="anchored" data-anchor-id="meet-the-council-members">Meet the Council members</h2>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://blog.bioconductor.org/posts/2026-08-06-student-ecr-intro/first-zoom.jpg" class="img-fluid figure-img" alt="Screenshot of participants at the first virtual Student-ECR Council meeting"></p>
-<figcaption>The first virtual Student-ECR Council meeting on 21st July, 2026.</figcaption>
-</figure>
-</div>
-<ul>
-<li><strong>Carissa Chen</strong> (Postdoctoral Researcher at University of Padova, Italy)</li>
-</ul>
-<p>I am a computational biologist with a background in molecular biology and bioinformatics. My current research combines deep learning and statistical methods to jointly analyse sub-cellular spatial transcriptomics and histology images. I have been a long-time user of Bioconductor packages and I am now taking my first steps into computational method development. By joining the Student-ECR Council, I hope to support interdisciplinary researchers like myself to navigate the Bioconductor community.</p>
-<ul>
-<li><strong>Guillaume Deflandre</strong> (PhD student at UCLouvain in Brussels, Belgium)</li>
-</ul>
-<p>I am a computational biologist with a background in bio-engineering. Initially out of touch with the biomedical field, I took a leap of faith during my Master’s thesis and absolutely loved it! Since then, I have been doing research on how to optimise peptidoform identification in single-cell proteomics. As soon as I delved into this world of bioinformatics, I was introduced to Bioconductor, its packages and its community. They have helped me so much so far, and by joining the Student-ECR Council, I hope to help other researchers in the same way.</p>
-<ul>
-<li><strong>Jasper Spitzer</strong> (Postdoctoral Researcher at the University of Bonn, Germany)</li>
-</ul>
-<p>I am a computational biologist with a background in immunology. Throughout my PhD, I’ve focused increasingly on computational work and am now 100% on the computational side. Currently, I am working on large-scale CRISPR screen data as well as single-cell projects and am generally interested in how structure in data can be translated into biology. I’ve been a long-time user of Bioconductor packages and have recently tried to be a more active member of the community. With the positive experience I’ve had in the community, I want to share that fun and excitement by encouraging others to be a part of the community as well.</p>
-<ul>
-<li><strong>Sophie-Marie Wind</strong> (PhD student at University of Münster, Germany)</li>
-</ul>
-<p>I am a bioinformatician with a focus on high-throughput data analysis and method development. Currently, I am developing an analysis framework for 4C-seq data. My first contact with Bioconductor was during my master’s studies, when I used Bioconductor packages for data analyses. During my PhD, I became more involved in package development and came to appreciate the supportive and inspiring Bioconductor community. This experience motivated me to become more actively involved. As a member of the Student-ECR Council, I hope to share my enthusiasm for bioinformatics, contribute to the community, and help support other early-career researchers.</p>
-<ul>
-<li><strong>Kateřina Matějková</strong> (PhD student at Charles University in Prague, Czech Republic)</li>
-</ul>
-<p>I am a computational biologist with a background in molecular biology and genetics. My research focuses on splicing analysis in Mendelian diseases. I was first introduced to Bioconductor packages during my Master’s, and during my PhD, I joined EuroBioC. I deeply appreciate the supportive and collaborative nature of this community. Currently, we are working to establish a Czech BioC community and create educational initiatives to support early career researchers working at the intersection of biology and informatics.</p>
-<ul>
-<li><strong>Nyasita Ondari</strong> (Research Associate at International Institute of Tropical Agriculture (IITA), Nairobi, Kenya)</li>
-</ul>
-<p>I am a bioinformatician focused on building pipelines and workflows for the analysis of large-scale biological data. I have a background in bioinformatics and medical biochemistry. My first introduction to Bioconductor came during my MSc, where I used its packages to analyse my data in R. Since then, my involvement has grown. In March 2025, I instructed the first Bioconductor workshop ever held in Africa, in Nairobi. Today, I lead the <a href="https://training.bioconductor.org/seminars/bioc-africa/">Bioconductor Africa Seminar Series</a> and support community engagement and social media across the Bioconductor project.</p>
-</section>
-<section id="our-vision" class="level2">
-<h2 class="anchored" data-anchor-id="our-vision">Our vision</h2>
-<p>We aim to create an <strong>inclusive and diverse environment</strong> for students and early-career researchers in the Bioconductor community, from those <strong>discovering Bioconductor for the first time to long-time users and developers</strong> of Bioconductor packages.</p>
-<p>Using this platform, our goal is to create opportunities for early-career researchers (ECRs) to connect with one another, cultivating a <strong>positive and supportive</strong> community that embraces <strong>open science</strong> and <strong>reproducible research</strong> practices. We also aim to empower researchers to <strong>contribute</strong> to Bioconductor projects, <strong>strengthening transparency</strong> and <strong>encouraging community-driven software development</strong>. At the same time, we hope to strengthen the <strong>feedback loop between users and developers</strong>, encouraging collaboration and helping shape and continuously improve the Bioconductor ecosystem.</p>
-<p>A few of our proposed initiatives include:</p>
-<ul>
-<li><u>Mentorship programme</u> providing peer support alongside technical guidance on areas such as package development, coding best practices, and contributing to Bioconductor</li>
-<li><u>Targeted seminars</u> covering dissemination of the latest research and career panels</li>
-<li><u>Workshops</u> such as community-contributed package demonstrations</li>
-<li><u>“Good First Issue” hackathons</u> to help new contributors gain experience by working on beginner-friendly issues</li>
-</ul>
-<p>…and more!</p>
-<p>As we’re just getting started, <strong>we would also love to hear your ideas</strong> for future events and initiatives! If you have any suggestions, please take a few minutes to fill in our <a href="https://forms.gle/KQfGcs3ALAPhCYws6">poll</a>.</p>
-<p>To be notified about upcoming activities, please subscribe to our <a href="https://community-bioc.zulipchat.com/join/u2omcenbfxykrjg3m4aet37t/">Zulip channel</a>!</p>
-</section>
-<section id="bioconductor-mentorship-programme" class="level2">
-<h2 class="anchored" data-anchor-id="bioconductor-mentorship-programme">Bioconductor Mentorship Programme</h2>
-<p>We are launching the Bioconductor Mentorship Programme and are looking for both <strong>mentees and mentors</strong> for the upcoming intake (tentatively <strong>October/November</strong>). The proposed focus areas may include:</p>
-<ul>
-<li><u>Package development</u>: developing R scripts to a fully fledged Bioconductor package</li>
-<li><u>Technical development</u>: guidance on coding best practices, contributing to existing packages, and navigating the Bioconductor development community.</li>
-<li><u>Peer mentoring</u>: managing a PhD, career advice and more. Other areas TBC depending on interest, so please let us know if there are any specific areas you would benefit from!</li>
-</ul>
-<p>If you are interested in participating in the Bioconductor Mentorship Programme, please express your interest <a href="https://forms.gle/UetvHcEPfai5pMd78">here</a>.</p>
-</section>
-<section id="join-us" class="level2">
-<h2 class="anchored" data-anchor-id="join-us">Join us!</h2>
-<p>We welcome anyone from <strong>all career stages and scientific backgrounds</strong> to join the Council. Specifically, Council members are people who choose to take an active role, for example by attending meetings when they can and helping to plan or deliver activities according to their interests and availability.</p>
-<p>Feel free to pop by our regular Council meetings on the <a href="https://bioconductor.org/help/events/" class="underline">third Tuesday of every month at 9am CET</a> to learn more. As we are welcoming new members who may be from different timezones, the meeting time is amenable to change so please don’t hesitate to contact us.</p>
-<p>If you are interested in joining the Student-ECR Council, please connect with us on our dedicated <a href="https://community-bioc.zulipchat.com/join/u2omcenbfxykrjg3m4aet37t/">Zulip channel</a>, or reach out to us via <a href="student-ecr@bioconductor.org">email</a>.</p>
-<p>Or just say hi and <a href="https://community-bioc.zulipchat.com/join/u2omcenbfxykrjg3m4aet37t/">introduce yourself on Zulip</a>! (We need more friends!)</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://blog.bioconductor.org/posts/2026-08-06-student-ecr-intro/help-us-grow.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Stick man holding megaphone with text: 'Help us grow!'"></p>
-</figure>
-</div>
-</section>
-<section id="bioc2026-in-seattle" class="level2">
-<h2 class="anchored" data-anchor-id="bioc2026-in-seattle">BioC2026 in Seattle</h2>
-<p>We will be holding a live Q&amp;A and casual Student-ECR gathering during <a href="https://bioc2026.bioconductor.org/schedule/">BioC2026 on Tuesday, August 11, from 8:30 to 9:00 am PT</a>. Members of the Council will join by Zoom to meet attendees and answer questions following their pre-recorded lightning talk on Monday. Come along to meet other ECRs in the Bioconductor community and learn more about how to get involved with the Student-ECR Council!</p>
-
-
-</section>
-
-<p>
-© 2026 Bioconductor. Content is published under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons CC-BY-4.0 License</a> for the text and <a href="https://opensource.org/licenses/BSD-3-Clause">BSD 3-Clause License</a> for any code. | <a href="https://www.r-bloggers.com">R-Bloggers</a>
-</p> ]]></description>
-  <category>Bioconductor</category>
-  <category>events</category>
-  <category>ecr</category>
-  <guid>https://blog.bioconductor.org/posts/2026-08-06-student-ecr-intro/</guid>
-  <pubDate>Thu, 06 Aug 2026 00:00:00 GMT</pubDate>
-  <media:content url="https://blog.bioconductor.org/posts/2026-08-06-student-ecr-intro/first-zoom.jpg" medium="image" type="image/jpeg" height="119" width="144"/>
 </item>
 </channel>
 </rss>
