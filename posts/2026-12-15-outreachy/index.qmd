@@ -58,7 +58,7 @@ Many contributors struggle with the same parts of this phase. In the following s
 6. **Time management and commitment:** planning your contributions and keeping your workload realistic
 
 
-## Quality over quantity
+## Quality Over Quantity
 
 By [Peace Daniel](http://linkedin.com/in/this-is-peace-daniel)
 
@@ -208,7 +208,7 @@ The contribution phase is an opportunity to demonstrate your abilities and chara
 
 Remember that consistent effort, improvement and a willingness to learn will take you further than occasional bursts of activity. Don't forget to rest well, too. It keeps your energy and focus steady over time.
 
-## Get involved
+## Get Involved
 
 **Want to learn more about the project, ask questions, or meet the community?**\
 Join the #bugsigdb channel in the Bioconductor Zulip workspace: [https://chat.bioconductor.org/](https://chat.bioconductor.org/).
