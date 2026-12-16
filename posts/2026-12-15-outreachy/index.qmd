@@ -2,6 +2,8 @@
 title: "Making the Most of Your Outreachy Contribution Phase: Lessons from BugSigDB Interns"
 description: |
   Past Outreachy interns and mentors of the BugSigDB project share practical lessons for applicants on quality, collaboration, peer review, feedback, communication and time management during the contribution phase.
+image: media/bugsigdb-logo.png
+image-alt: "BugSigDB logo"
 author:
   - name: Svetlana Ugarcina Perovic
     url: https://www.linkedin.com/in/svetlana-ugarcina-perovic/
@@ -33,7 +35,7 @@ lightbox: true
 
 The complexity and diversity of microbiome research make it difficult to consolidate and evaluate existing knowledge. [BugSigDB](https://bugsigdb.org) is an open-source, open-science platform built on MediaWiki, the same technology that powers Wikipedia. It records the key metadata and microbial signatures reported in published microbiome studies in a standardized way, so that findings can be compared across studies.
 
-BugSigDB is maintained by a global network of hundreds of curators. Among them are contributors and interns from [Outreachy](https://www.outreachy.org), a program that provides paid, remote internships in open source and open science to people who face systemic bias or are underrepresented in the tech industry. Outreachy pairs interns with mentors from participating projects, giving them hands-on experience while helping the projects grow. For BugSigDB, this strengthens both the quality of the curated data and the diversity of the community behind it.
+BugSigDB is maintained by a global network of hundreds of curators. Among them are contributors and interns who joined the project through [Bioconductor's](https://bioconductor.org/) participation in [Outreachy](https://www.outreachy.org), a program that provides paid, remote internships in open source and open science to people who face systemic bias or are underrepresented in the tech industry. Outreachy pairs interns with mentors from participating projects, giving them hands-on experience while helping the projects grow. For BugSigDB, this strengthens both the quality of the curated data and the diversity of the community behind it.
 
 For applicants, the contribution phase is the first step into this community. Because the phase is demanding and many of its challenges are avoidable, we asked our past interns and current mentors to share what they wished they had known at the start. Their lessons, collected below, offer practical guidance for making the most of it.
 
@@ -179,7 +181,7 @@ The BugSigDB Outreachy contribution phase is not just about completing tasks. It
 
 Make good use of Zulip! Ask questions when you need clarification, but take time to read the documentation and previous discussions before asking. Engage with fellow contributors, share what you have learned and offer help where you can.
 
-Applicants may also find it useful to document their journey by sharing weekly achievements, challenges and lessons learned on LinkedIn or other social media platforms. This can be an opportunity to practice communicating scientific work to a wider audience. Be short and straight to the point, and when posting imagine that your reader wants maybe to apply for the next Outreachy round.
+Applicants may also find it useful to document their journey by sharing weekly achievements, challenges and lessons learned on LinkedIn or other social media platforms. This can be an opportunity to practice communicating scientific work to a wider audience. Be short and straight to the point, and when posting imagine that your reader might want to apply for the next Outreachy round.
 
 Be mindful of how you communicate. Treat fellow contributors and mentors with respect, even when you disagree or receive corrections. Remember that mentors are volunteers who dedicate their time to helping you learn.
 
@@ -216,4 +218,4 @@ The BugSigDB Help pages will walk you through it: [https://bugsigdb.org/Help:Con
 
 To see what past Outreachy interns accomplished with Bioconductor, visit the [Bioconductor blog](https://blog.bioconductor.org/index.html#category=Outreachy).
 
-We hope to see you in the next Outreachy contribution cycle, which is expected to open in February 2027!
+Thinking of applying for the May 2027 Outreachy round? Initial applications usually open in February, with the contribution period starting in March. Keep an eye on the [Outreachy website](https://www.outreachy.org/apply/) for confirmed dates. We hope to see you there!
