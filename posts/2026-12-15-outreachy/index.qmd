@@ -1,0 +1,221 @@
+---
+title: "Making the Most of Your Outreachy Contribution Phase: Lessons from BugSigDB Interns"
+description: |
+  Past Outreachy interns and mentors of the BugSigDB project share practical lessons for applicants on quality, collaboration, peer review, feedback, communication and time management during the contribution phase.
+image: media/bugsigdb-logo.png
+image-alt: "BugSigDB logo"
+author:
+  - name: Svetlana Ugarcina Perovic
+    url: https://www.linkedin.com/in/svetlana-ugarcina-perovic/
+  - name: Chioma Oselu
+    url: http://linkedin.com/in/chioma-onyido
+  - name: Peace Daniel
+    url: http://linkedin.com/in/this-is-peace-daniel
+  - name: Kate Rasheed
+    url: http://linkedin.com/in/kate-rasheed-87a02b1a3
+  - name: Tosin Adeshile
+    url: http://linkedin.com/in/tosin-adeshile-b69767179
+  - name: Firdaws Lamidi
+    url: https://www.linkedin.com/in/firdaws-lamidi-840b57200
+  - name: Dorcas Omonigbehin
+    url: http://linkedin.com/in/dorcas-omonigbehin-9616a0197
+  - name: Anne-Marie Sharp
+    url: http://linkedin.com/in/anne-mariesharp
+date: "2026-12-15"
+categories:
+  - Outreachy
+  - open science
+format:
+  html:
+    toc: true
+lightbox: true
+---
+
+## Introduction
+
+The complexity and diversity of microbiome research make it difficult to consolidate and evaluate existing knowledge. [BugSigDB](https://bugsigdb.org) is an open-source, open-science platform built on MediaWiki, the same technology that powers Wikipedia. It records the key metadata and microbial signatures reported in published microbiome studies in a standardized way, so that findings can be compared across studies.
+
+BugSigDB is maintained by a global network of hundreds of curators. Among them are contributors and interns who joined the project through [Bioconductor's](https://bioconductor.org/) participation in [Outreachy](https://www.outreachy.org), a program that provides paid, remote internships in open source and open science to people who face systemic bias or are underrepresented in the tech industry. Outreachy pairs interns with mentors from participating projects, giving them hands-on experience while helping the projects grow. For BugSigDB, this strengthens both the quality of the curated data and the diversity of the community behind it.
+
+For applicants, the contribution phase is the first step into this community. Because the phase is demanding and many of its challenges are avoidable, we asked our past interns and current mentors to share what they wished they had known at the start. Their lessons, collected below, offer practical guidance for making the most of it.
+
+
+## Understanding the Outreachy Contribution Phase
+
+By [Chioma Oselu](http://linkedin.com/in/chioma-onyido)
+
+The [Outreachy contribution phase](https://www.outreachy.org/docs/applicant/#application-prep) is a four-week, hands-on period in which you learn by doing. You curate published studies for the Microbiome Study Curation Project (BugSigDB) and work within the Bioconductor community. Applicants curate papers, review one another's work and take part in discussions, while mentors observe how efficiently and consistently each person contributes, how they learn, how they take feedback and how they work with others.
+
+Every signature you curate becomes part of a public resource that researchers use to compare and analyze microbiome findings, so getting each detail right is essential. A good curator approaches each study with patience, precision and curiosity, and asks questions, especially when a paper reports complex metadata or data.
+
+Many contributors struggle with the same parts of this phase. In the following sections, we discuss:
+
+1. **Quality over quantity:** reading one paper at a time, covering every section and curating it accurately
+2. **Collaboration:** communicating clearly with your assigned curation partner and supporting fellow contributors
+3. **Peer review:** giving precise and thoughtful reviews and seeking them for your work
+4. **Receiving and applying feedback:** reading corrections closely and applying them precisely
+5. **Communication and community participation:** joining discussions on Zulip and engaging respectfully
+6. **Time management and commitment:** planning your contributions and keeping your workload realistic
+
+
+## Quality Over Quantity
+
+By [Peace Daniel](http://linkedin.com/in/this-is-peace-daniel)
+
+A common mistake contributors make is thinking that more is better. Not in this case. Open source and open science rely on collaboration and make knowledge, software and research transparent, free and accessible. The focus should be on producing accurate, high-quality contributions rather than accumulating numbers.
+
+BugSigDB mentors look at five key areas when reviewing a curated paper:
+
+- **Study design:** This part can be tricky, so read thoroughly, consult the [Study Design help page](https://bugsigdb.org/Help:Study_Design) and ask the community when unsure. Supplementary materials, methods and results often hold the clues you need.
+- **Statistical methods:** Pay attention to the statistical tests, [data transformations](https://peace-daniel.hashnode.dev/series-1-what-is-curatable), sequencing details, multiple hypothesis testing (MHT), and significance thresholds, which can differ per comparison.
+- **Total experiment count:** Curate all significant [comparisons](https://bugsigdb.org/Curation_Policy#Experiment) from figures, tables and/or text without irrelevant experiments.
+- **Signature entry and source:** Record [signatures](https://bugsigdb.org/Curation_Policy#Add_a_new_Signature) correctly. Increased ones are enriched in group 1 (cases), decreased ones in group 0 (reference).
+- **Use of NCBI Taxonomy Browser:** Enter taxa carefully. Read the [blog](https://peace-daniel.hashnode.dev/series-5-resolving-taxa-in-bugsigdb) on resolving taxa, search on [NCBI](https://www.ncbi.nlm.nih.gov/datasets/taxonomy/browser/), and google for alternative names.
+
+### What you should do
+
+- Study a reviewed curation and read the [curation policy](https://bugsigdb.org/Curation_Policy).
+- Download, read and highlight the paper.
+- Note the statistical methods, figure or table sources, and expected taxa count per signature for each experiment.
+- Enter each experiment carefully, rechecking the details.
+- Compare your curation against each experiment and its signature count.
+- Write down any doubts and ask the community in a concise way.
+- Request peer review before submitting your work for mentor feedback.
+
+### What you should avoid
+
+- Don't rush. The contribution phase is not a test of speed.
+- Don't record to BugSigDB before identifying and checking the relevant details.
+- Don't assume what the authors have not stated.
+- Don't curate multiple papers at once.
+- Don't stay silent when in doubt.
+
+### Why it matters
+
+BugSigDB is only as useful as its data. One incorrectly entered taxon or reversed signature direction can mislead researchers. When your curations are careful, volunteer mentors spend less time on corrections and more time helping you improve.
+
+
+## Collaboration
+
+By [Kate Rasheed](http://linkedin.com/in/kate-rasheed-87a02b1a3)
+
+Are you familiar with the saying, "Teamwork makes the dream work?"
+
+This is what BugSigDB represents: a community working together to curate a standardized database of microbiome studies.
+
+A community is built through togetherness, not in isolation. This is collaboration, an essential value in BugSigDB. No one has perfect knowledge of curating or reviewing articles. When one person brings their knowledge and another brings theirs, together they build a wealth of knowledge.
+
+Having another pair of eyes review your study can reveal details that might otherwise be missed. When working with one or more contributors on a study, make an effort to communicate, share your findings and discuss uncertainties rather than working in isolation.
+
+As a past intern, I was privileged to collaborate with Aleru Divine, Mildred Anashie, Tosin Adeshile, among others. These amazing contributors opened my eyes to a deeper understanding of microbiomes.
+
+For example, I knew p-values were important, but I never understood what they represented until I reviewed a study curated by Aleru Divine. I came across p-values in exponential notation with negative exponents. I told the curator that the p-values were "negative", assuming that negative exponents meant negative p-values.
+
+Divine clarified why this was not the case (see the [GitHub issue](https://github.com/waldronlab/BugSigDBcuration/issues/476)). Upon further research, I discovered that a p-value, or probability value, falls between 0 and 1. This was a huge discovery for me as a non-science person. Collaboration made this happen!
+
+Collaboration does not make you appear unknowledgeable; it shows that you are a team player willing to work with others to achieve the community's goals.
+
+When you think of collaboration, think of a football pitch. Every player plays their role excellently while working with others to achieve the common goal of winning.
+
+Always remember that your goal should not be to outshine others but to shine where you are. Make efforts to contribute, both personally and collaboratively, towards the community's goals.
+
+As you collaborate, be ready to learn, communicate and accept corrections.
+
+
+## Peer Review: Giving Constructive and Effective Reviews
+
+By [Tosin Adeshile](http://linkedin.com/in/tosin-adeshile-b69767179)
+
+Peer review is an important part of the BugSigDB curation process. It allows contributors to examine one another's work, identify possible errors or inconsistencies, and improve the quality of curations before they are submitted for final review by mentors.
+
+Peer review is not about finding fault or proving that someone is wrong. It is an opportunity to learn from one another, share knowledge and develop a better understanding of the curation process. You do not have to be an expert or know everything before you can review another contributor's work. What matters is your willingness to read critically, pay attention to details and communicate your observations constructively. Your peer review work is recognized as a contribution and is assessed by mentors.
+
+### Conducting peer reviews
+
+- When a contributor shares their article and BugSigDB curation on Zulip, take the time to examine the work and offer a review where possible.
+- Read the article carefully and compare the reported findings with the information entered into BugSigDB. Pay attention to the study design, participant groups, comparisons, reported taxa, directions of change and associated metadata.
+- Check that the curation is consistent with the current BugSigDB [curation policy](https://bugsigdb.org/Curation_Policy), keeping in mind that guidelines may be updated over time.
+- Be objective. Distinguish between what the article actually reports and what you might expect based on your existing knowledge.
+- When pointing out possible errors, explain your reasoning and, where possible, refer to the relevant section of the article or curation policy.
+- Be polite, clear and constructive. Ask questions when something is unclear rather than making assumptions about another contributor's decisions.
+
+### Why it matters
+
+Peer review promotes collaboration, knowledge sharing and accountability among contributors. It helps identify errors that might otherwise go unnoticed, encourages consistency in how studies are curated and provides opportunities to learn from different perspectives. Ultimately, effective peer review contributes to more accurate, reliable and consistent [BugSigDB](https://bugsigdb.org/) entries.
+
+
+## Receiving and Applying Feedback
+
+By [Firdaws Lamidi](https://www.linkedin.com/in/firdaws-lamidi-840b57200/)
+
+Receiving and applying feedback is an essential part of contributing to BugSigDB. Beyond the quality of your curations, how you communicate and respond to feedback matters. Mentors also take note of this.
+
+### What applicants should understand
+
+Once the 'needs review' label is added to your GitHub issue, your curation is in the review queue, so be patient and avoid repeatedly requesting reviews or sending reminders.
+
+### What you should do
+
+- Read feedback carefully and cross-check suggested corrections against your curation, the original research paper and the BugSigDB [curation policy](https://bugsigdb.org/Curation_Policy).
+- If you are unsure about a correction, ask a peer or bring your questions to office hours.
+- Implement confirmed corrections carefully, especially when adding or removing signatures, to avoid undoing previously correct work.
+- Before requesting another review, revisit every comment to ensure all corrections have been addressed.
+- It is okay to disagree with a mentor. However, explain your reasoning politely and support it with evidence.
+
+### What you should avoid
+
+Do not argue, become defensive, communicate disrespectfully, ignore feedback or implement corrections blindly. Do not message mentors directly. Keeping all communication open and visible helps everyone learn from it.
+
+### Why it matters
+
+Your ability to accept constructive criticism, communicate respectfully and collaborate with mentors and peers is also assessed during the Outreachy selection process. Interactions on GitHub, Zulip and office hours demonstrate your approach to teamwork.
+
+Remember, the goal is not just to get your curations approved but to become a better, more independent curator and reliable team player.
+
+
+## Communication and Community Participation
+
+By [Dorcas Omonigbehin](http://linkedin.com/in/dorcas-omonigbehin-9616a0197)
+
+The BugSigDB Outreachy contribution phase is not just about completing tasks. It is also an opportunity to learn, build relationships and become part of a community. How you communicate and interact with others is just as important as the contributions you make.
+
+Make good use of Zulip! Ask questions when you need clarification, but take time to read the documentation and previous discussions before asking. Engage with fellow contributors, share what you have learned and offer help where you can.
+
+Applicants may also find it useful to document their journey by sharing weekly achievements, challenges and lessons learned on LinkedIn or other social media platforms. This can be an opportunity to practice communicating scientific work to a wider audience. Be short and straight to the point, and when posting imagine that your reader might want to apply for the next Outreachy round.
+
+Be mindful of how you communicate. Treat fellow contributors and mentors with respect, even when you disagree or receive corrections. Remember that mentors are volunteers who dedicate their time to helping you learn.
+
+Also, avoid spreading yourself too thin by contributing to several Outreachy projects at once. You may end up being present everywhere but actively involved nowhere.
+
+Ultimately, meaningful community participation is about being consistent, respectful, willing to learn and genuinely interested in contributing beyond the goal of getting selected.
+
+
+## Time Management and Commitment
+
+By [Anne-Marie Sharp](http://linkedin.com/in/anne-mariesharp)
+
+The Outreachy contribution phase requires time, deliberate effort and consistency.
+
+It's important to understand that becoming proficient in curation takes practice. You cannot rush the learning process or expect to improve without investing time.
+
+It's useful to learn how to navigate the different platforms (Zulip, GitHub, BugSigDB website) across different devices (e.g. phone, laptop, tablet) so that not having access to a particular device does not unnecessarily interrupt your participation. If convenient, turn on notifications so you don't miss important updates. Collaboration depends on contributors being available and dependable.
+
+Most importantly, remain consistent throughout the contribution phase. Plan your workload realistically and follow through on commitments. Do not start enthusiastically only to become inactive after the first week or two.
+
+And please be truthful in your interactions, your representations of your work and experience, and the information you provide about yourself. Do not attempt to mislead mentors or other contributors to gain an advantage during the contribution phase.
+
+The contribution phase is an opportunity to demonstrate your abilities and character, and dishonesty will undermine the trust required to work effectively within an open source community.
+
+Remember that consistent effort, improvement and a willingness to learn will take you further than occasional bursts of activity. Don't forget to rest well, too. It keeps your energy and focus steady over time.
+
+## Get Involved
+
+**Want to learn more about the project, ask questions, or meet the community?**\
+Join the #bugsigdb channel in the Bioconductor Zulip workspace: [https://chat.bioconductor.org/](https://chat.bioconductor.org/).
+
+**Ready to start curating?**\
+The BugSigDB Help pages will walk you through it: [https://bugsigdb.org/Help:Contents](https://bugsigdb.org/Help:Contents)
+
+To see what past Outreachy interns accomplished with Bioconductor, visit the [Bioconductor blog](https://blog.bioconductor.org/index.html#category=Outreachy).
+
+Thinking of applying for the May 2027 Outreachy round? Initial applications usually open in February, with the contribution period starting in March. Keep an eye on the [Outreachy website](https://www.outreachy.org/apply/) for confirmed dates. We hope to see you there!
