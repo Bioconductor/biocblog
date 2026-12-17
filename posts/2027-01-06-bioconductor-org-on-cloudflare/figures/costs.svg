@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1650 540" width="1650" height="540" role="img" aria-label="Monthly cost of serving bioconductor.org, October 2025 to November 2026. Amazon CloudFront plus its firewall (AWS WAF) cost between $1,230 and $2,854 a month, $1,995 on average over the twelve months before the switch. After the switch to Cloudflare on September 28, 2026, the AWS charge is $41 a month for the firewall, plus an estimated $180 a month on Cloudflare.">
+<title>Monthly cost of serving bioconductor.org, October 2025 to November 2026. Amazon CloudFront plus its firewall (AWS WAF) cost between $1,230 and $2,854 a month, $1,995 on average over the twelve months before the switch. After the switch to Cloudflare on September 28, 2026, the AWS charge is $41 a month for the firewall, plus an estimated $180 a month on Cloudflare.</title>
+<defs><marker id="ah-MUTED" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5a6c"/></marker><marker id="ah-BLUE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f7fc4"/></marker><marker id="ah-GREEN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8f17"/></marker><marker id="ah-AMBER" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b87a00"/></marker><marker id="ah-CORAL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc4733"/></marker><marker id="ah-VIOLET" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6e4fd0"/></marker></defs>
+<line x1="100" y1="470.0" x2="1286" y2="470.0" stroke="#4a5a6c" stroke-width="0.6" stroke-dasharray="2 5"/>
+<text x="92" y="475.0" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#4a5a6c" font-weight="400" text-anchor="end" xml:space="preserve">$0</text>
+<line x1="100" y1="336.6666666666667" x2="1286" y2="336.6666666666667" stroke="#4a5a6c" stroke-width="0.6" stroke-dasharray="2 5"/>
+<text x="92" y="341.6666666666667" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#4a5a6c" font-weight="400" text-anchor="end" xml:space="preserve">$1,000</text>
+<line x1="100" y1="203.33333333333337" x2="1286" y2="203.33333333333337" stroke="#4a5a6c" stroke-width="0.6" stroke-dasharray="2 5"/>
+<text x="92" y="208.33333333333337" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#4a5a6c" font-weight="400" text-anchor="end" xml:space="preserve">$2,000</text>
+<line x1="100" y1="70.0" x2="1286" y2="70.0" stroke="#4a5a6c" stroke-width="0.6" stroke-dasharray="2 5"/>
+<text x="92" y="75.0" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#4a5a6c" font-weight="400" text-anchor="end" xml:space="preserve">$3,000</text>
+<rect x="110" y="193.33333333333331" width="58" height="276.6666666666667" rx="4" fill="#b87a00"/>
+<text x="139.0" y="494" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#4a5a6c" font-weight="400" text-anchor="middle" xml:space="preserve">Oct</text>
+<rect x="194" y="106.93333333333334" width="58" height="363.06666666666666" rx="4" fill="#b87a00"/>
+<text x="223.0" y="494" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#4a5a6c" font-weight="400" text-anchor="middle" xml:space="preserve">Nov</text>
+<rect x="278" y="250.53333333333336" width="58" height="219.46666666666664" rx="4" fill="#b87a00"/>
+<text x="307.0" y="494" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#4a5a6c" font-weight="400" text-anchor="middle" xml:space="preserve">Dec</text>
+<rect x="362" y="267.6" width="58" height="202.4" rx="4" fill="#b87a00"/>
+<text x="391.0" y="494" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#4a5a6c" font-weight="400" text-anchor="middle" xml:space="preserve">Jan</text>
+<rect x="446" y="280.8" width="58" height="189.2" rx="4" fill="#b87a00"/>
+<text x="475.0" y="494" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#4a5a6c" font-weight="400" text-anchor="middle" xml:space="preserve">Feb</text>
+<rect x="530" y="147.46666666666664" width="58" height="322.53333333333336" rx="4" fill="#b87a00"/>
+<text x="559.0" y="494" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#4a5a6c" font-weight="400" text-anchor="middle" xml:space="preserve">Mar</text>
+<rect x="614" y="173.86666666666667" width="58" height="296.1333333333333" rx="4" fill="#b87a00"/>
+<text x="643.0" y="494" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#4a5a6c" font-weight="400" text-anchor="middle" xml:space="preserve">Apr</text>
+<rect x="698" y="242.8" width="58" height="227.2" rx="4" fill="#b87a00"/>
+<text x="727.0" y="494" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#4a5a6c" font-weight="400" text-anchor="middle" xml:space="preserve">May</text>
+<rect x="782" y="306.0" width="58" height="164.0" rx="4" fill="#b87a00"/>
+<text x="811.0" y="494" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#4a5a6c" font-weight="400" text-anchor="middle" xml:space="preserve">Jun</text>
+<rect x="866" y="271.2" width="58" height="198.8" rx="4" fill="#b87a00"/>
+<text x="895.0" y="494" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#4a5a6c" font-weight="400" text-anchor="middle" xml:space="preserve">Jul</text>
+<rect x="950" y="117.33333333333331" width="58" height="352.6666666666667" rx="4" fill="#b87a00"/>
+<text x="979.0" y="494" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#4a5a6c" font-weight="400" text-anchor="middle" xml:space="preserve">Aug</text>
+<rect x="1034" y="89.46666666666664" width="58" height="380.53333333333336" rx="4" fill="#b87a00"/>
+<text x="1063.0" y="494" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#4a5a6c" font-weight="400" text-anchor="middle" xml:space="preserve">Sep</text>
+<rect x="1118" y="464.53333333333336" width="58" height="5.466666666666667" rx="4" fill="#b87a00"/>
+<rect x="1118" y="440.53333333333336" width="58" height="24.0" rx="4" fill="#1f7fc455" stroke="#1f7fc4" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="1147.0" y="430.53333333333336" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#1f7fc4" font-weight="700" text-anchor="middle" xml:space="preserve">~$220</text>
+<text x="1147.0" y="494" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#4a5a6c" font-weight="400" text-anchor="middle" xml:space="preserve">Oct</text>
+<rect x="1202" y="464.53333333333336" width="58" height="5.466666666666667" rx="4" fill="#b87a00"/>
+<rect x="1202" y="440.53333333333336" width="58" height="24.0" rx="4" fill="#1f7fc455" stroke="#1f7fc4" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="1231.0" y="430.53333333333336" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#1f7fc4" font-weight="700" text-anchor="middle" xml:space="preserve">~$220</text>
+<text x="1231.0" y="494" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#4a5a6c" font-weight="400" text-anchor="middle" xml:space="preserve">Nov</text>
+<text x="223.0" y="518" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#4a5a6c" font-weight="700" text-anchor="middle" xml:space="preserve">2025</text>
+<text x="811.0" y="518" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#4a5a6c" font-weight="700" text-anchor="middle" xml:space="preserve">2026</text>
+<line x1="1105.0" y1="475" x2="1105.0" y2="60" stroke="#14202e" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1097.0" y="52" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#14202e" font-weight="600" text-anchor="end" xml:space="preserve">switch to Cloudflare, Sep 28</text>
+<rect x="1306" y="130" width="22" height="16" rx="3" fill="#b87a00"/>
+<text x="1338" y="144" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#14202e" font-weight="400" text-anchor="start" xml:space="preserve">AWS: CloudFront + firewall (WAF), billed</text>
+<rect x="1306" y="165" width="22" height="16" rx="3" fill="#1f7fc455" stroke="#1f7fc4" stroke-dasharray="4 3"/>
+<text x="1338" y="179" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#14202e" font-weight="400" text-anchor="start" xml:space="preserve">Cloudflare: serving the site, estimated</text>
+<text x="1306" y="225" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">After the switch: $41 of</text>
+<text x="1306" y="245" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">AWS firewall charges remain,</text>
+<text x="1306" y="265" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">plus about $180 at Cloudflare.</text>
+</svg>

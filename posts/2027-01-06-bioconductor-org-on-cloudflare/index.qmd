@@ -1,0 +1,218 @@
+---
+title: "A new front door for bioconductor.org"
+subtitle: "Rebuilding Bioconductor's infrastructure, part 1"
+description: |
+  How bioconductor.org moved from AWS CloudFront and a single web server to Cloudflare's network and R2 storage, and what changed for cost, speed and caching.
+image: figures/before-after.svg
+image-alt: "Diagram of bioconductor.org before and after the move from AWS to Cloudflare"
+author:
+  - name: Sean Davis
+    url: https://github.com/seandavi
+date: "2027-01-06"
+categories:
+  - infrastructure
+  - bioconductor.org
+format:
+  html:
+    toc: true
+lightbox: true
+---
+
+
+If you have installed a Bioconductor package or opened a page on bioconductor.org since the
+end of September, you used a new system. On September 28, 2026, the site moved from Amazon
+Web Services to Cloudflare. Package files, build reports and web pages now come from
+Cloudflare's network and its storage service, R2, instead of from a single web server
+sitting behind Amazon's delivery network. The addresses didn't change, `BiocManager::install()`
+didn't change, and if we did our job, you didn't notice.
+
+This is the first of several posts about a larger reorganization of the infrastructure behind
+Bioconductor: how packages are built, checked, published and served. I'm starting with the
+website because it is the part everyone touches, and because it is done.
+
+## How it used to work
+
+For years, bioconductor.org was a well-run, conventional setup. One web server on AWS,
+`master.bioconductor.org`, held every file: the pages, the package repositories, the build
+reports. In front of it sat Amazon CloudFront, a content delivery network that keeps copies
+of popular files in data centers around the world so that most requests never reach the
+server at all. Older releases had moved to the Open Storage Network (OSN), and the server
+sent anyone asking for them there with a redirect.
+
+::: {#fig-before-after}
+![](figures/before-after.svg){fig-alt="Two diagrams. Before September 28, 2026: you, in a web browser or in R, reach Amazon CloudFront, which passes anything it has not cached to one web server on AWS with one disk behind it; requests for older releases are redirected to the OSN archive. After: you reach Cloudflare's network, whose data centers keep copies of what their region asks for; on a miss, a small program running inside that network (a Worker) picks the file from R2 storage, which holds every release, 7.8 million files and 5.35 TB. New packages are copied into storage every hour from the old server, and website pages are built from GitHub on every change."}
+
+bioconductor.org before and after September 28, 2026. Amber is the old setup on AWS, blue is
+how requests are served today, and green is how new content arrives.
+:::
+
+That design served the project well, and it is still how a lot of the web works. Its weak
+point was the one disk. Everything CloudFront didn't have cached was read from it, and in
+2026 the traffic that hurt was not people. Crawlers walked the long tail of the site, the
+build reports and lecture videos and old package pages, and every one of those requests was
+a fresh read. The second issue was the bill. Delivery networks charge for the data they send,
+and a package repository's whole job is sending data.
+
+## What we built
+
+The new design has three pieces, and none of them is a server we run.
+
+Your request goes to the nearest of Cloudflare's data centers, and in one day of traffic we
+saw requests arrive through 256 of them. If that data center has a copy of the file, it
+answers straight away. If not, a small program called a Worker, which runs inside
+Cloudflare's network rather than on a machine of ours, works out which file the address
+means and reads it from R2, Cloudflare's object storage. The Worker carries the logic that
+used to live in the web server's configuration: hundreds of redirects, the short package
+URLs like `bioconductor.org/packages/limma`, and the `release` and `devel` aliases that point
+at the current version numbers.
+
+R2 holds everything, current and archived releases alike: 7.8 million files, 5.35 TB. Older
+releases are served from the same storage as the current one, so the redirect to OSN is gone
+for anyone downloading an old package.
+
+Content arrives on two paths. New packages are still produced by the existing build system
+and land on the old server; every hour, a job copies whatever changed into R2 and clears
+exactly those files from Cloudflare's caches. The website pages are built from their source on
+GitHub whenever something changes, and each build is stored as its own complete snapshot. The
+site serves whichever snapshot a single pointer names, so publishing a new version of the site,
+or going back to the previous one, means changing that pointer. Every proposed change also gets
+its own preview copy of the site before anyone merges it.
+
+## Caching: keep copies, clear them when things change
+
+Most of the speed of a site like this comes from not doing work twice. Each data center keeps
+its own copy of what its region asks for, and a copy stays until something changes. When a
+package is updated, the hourly job clears that package's files everywhere, so the next request
+reads the new version. Pages from the site build are stored per snapshot, so a new build
+brings fresh pages without clearing anything.
+
+::: {#fig-request-path}
+![](figures/request-path.svg){fig-alt="A request goes to the nearest data center, which checks whether it has a copy; each data center keeps its own. Yes: answered at once, 62% of requests and 98% of package-index requests. No: read from R2 storage, 34% of requests, and a copy is kept for the next person; R2 charges nothing for data sent out. When a package changes, the hourly copy clears just those files everywhere, so the next request reads the new file."}
+
+How a request is answered. Shares of all requests from November 17 to December 16, 2026; the
+remaining 4% are redirects and partial downloads.
+:::
+
+Over the last 30 days, 62% of all requests were answered from a nearby copy. For the files that
+matter most to installs, it is higher. `PACKAGES` and `VIEWS`, the indexes that R reads every
+time it installs something, come from the cache 98% of the time and the home page 99%, about
+the same as under CloudFront. Package landing pages, the long tail of more than 2,400 software
+packages plus annotation and experiment data, do better than before: 34% from the cache, up
+from 9% under CloudFront.
+
+## Faster where it counts
+
+The biggest speed gain is in what goes over the wire. The new site compresses everything it
+sends, including the repository indexes. The software repository's `PACKAGES` file is
+1.0 MB, and it now travels as 253 KB; `VIEWS` goes from 5.6 MB to 1.4 MB. R fetches these on
+every install, so every user downloads a quarter as much for the same answer, which matters
+most on slow or metered connections. The site also speaks HTTP/2 and HTTP/3, the newer
+versions of the web's protocol that fetch many small files over one connection. A performance
+audit in July 2026 measured the old site answering only over HTTP/1.1.
+
+For package downloads, the time Cloudflare takes to start answering is as good as before or
+better. Over a week in December, the median for a current software package tarball was 20
+milliseconds, against 29 milliseconds over a comparable week in September under CloudFront.
+Measured the same way, the median for the package indexes and the home page is 7 to 12
+milliseconds.
+
+It has also been reliable. Of 456 million requests between September 29 and December 16,
+0.006% ended in a server error, about six in every hundred thousand.
+
+## What it costs
+
+This is the part I was most curious to measure rather than estimate. We now record both
+providers' bills day by day, so the comparison below is from the bills, not from a price list.
+
+::: {#fig-costs}
+![](figures/costs.svg){fig-alt="Bar chart of the monthly cost of serving bioconductor.org from October 2025 to November 2026. Amazon CloudFront plus its firewall, AWS WAF, cost between about $1,230 and $2,850 a month, $1,995 on average over the twelve months before the switch. After the switch on September 28, 2026, the AWS charge is $41 a month for the firewall, plus an estimated $180 a month on Cloudflare, about $220 in total."}
+
+Monthly cost of serving bioconductor.org. Amber bars are what AWS billed for CloudFront and its
+firewall (AWS WAF). The blue bars after the switch are an estimate of the Cloudflare share,
+explained below.
+:::
+
+In the twelve months before the switch, CloudFront and the firewall in front of it cost
+Bioconductor $1,995 a month on average, and the trend was up: August and September 2026 were
+$2,645 and $2,854. CloudFront billed $54 to $73 a day in the last week of September. The day
+after the switch it billed 86 cents, and it has been close to zero since. The firewall line
+fell from about $230 a month to $41.
+
+On the Cloudflare side, the domain is on the free plan, and the paid pieces are R2 storage, at
+about $80 a month for 5.35 TB, plus per-request charges for the Worker, storage reads and
+request logging. Those come to roughly $180 a month. That figure is an estimate, because the
+Cloudflare account also runs other projects and its bill isn't split by site. The largest
+reason it is so low is that R2 charges nothing for data sent out, and sending data out was
+most of what CloudFront billed for.
+
+So serving bioconductor.org went from about $2,000 a month to about $220, a saving on the order
+of $21,000 a year. The old server still runs, because it is still where the build system
+publishes packages, and its cost is not in these numbers. Retiring it is the subject of a later
+post.
+
+## Who visits
+
+Cloudflare's logs give us one record for every request, and they come with something we didn't
+have before: enough detail to tell R from browsers, and browsers from crawlers pretending to be
+browsers.
+
+::: {#fig-traffic-mix}
+![](figures/traffic-mix.svg){fig-alt="Bar chart of average requests per day from November 17 to December 16, 2026, 5.69 million in total: R and other package tools 2.03 million, web browsers 1.61 million, other automated clients 1.00 million, search engines 0.46 million, mirrors 0.23 million, automated testing 0.12 million, AI crawlers 0.12 million, unknown 0.11 million, uptime monitors 0.03 million."}
+
+Average requests per day by type of client, November 17 to December 16, 2026. "Web browsers"
+counts anything that looks like a browser, which includes some crawlers in disguise.
+:::
+
+bioconductor.org answers about 5.7 million requests a day from about 600,000 distinct
+addresses, and over the past 80 days requests came from more than 230 countries and
+territories. The busiest single day so far was November 17, with 10.3 million requests. R and
+the tools around it are the largest group, at about 2 million requests a day. Since the switch
+the site has served 456 million requests and about 690 TB of data.
+
+The logs paid for themselves on the first evening. Within an hour of the switch, we could see
+that 75% of all requests came from one crawler on two cloud networks in Singapore, rotating
+through 1,130 addresses and posing as Chrome on a Mac. It was caught in a loop created by a redirect rule
+we had carried over from the old site, generating new addresses faster than it could fetch them.
+We removed the redirect and added one narrow firewall rule, and by 22:34 UTC that night its traffic
+was down from thousands of requests a minute to nearly none. The old site almost certainly
+had the same visitor. We just couldn't see it.
+
+## What's next
+
+The website was the first step because it was the most visible and the most self-contained.
+The rest of the work is about what feeds it: a package registry that tracks every build and
+publication, new build and check reports, Linux binaries, and eventually retiring the old
+server once nothing depends on it. I'll write about each of those as they land.
+
+If you run a mirror, maintain a package, or have noticed anything that looks different on the
+site, I'd like to hear from you, on the
+[Bioconductor support site](https://support.bioconductor.org), on Slack, or as an
+[issue](https://github.com/seandavi/bioc-infrastructure/issues). And if your project has made a
+similar move, I'd be curious how your numbers compare.
+
+## Acknowledgements
+
+None of this would have worked without the people who know Bioconductor's infrastructure far
+better than I do. Andres Wokaty and Lori Kern of the Bioconductor core team run the build system
+and the package repositories that this site serves, and the move depended on their knowledge of
+how the old setup worked and their patience with my questions. Vince Carey supported the project
+from the start. Jeroen Ooms's [r-universe](https://r-universe.dev) builds most of the package
+binaries that bioconductor.org distributes, and his work is a large part of what makes the rest of
+this reorganization possible.
+
+## Sources and notes
+
+All numbers are as of December 17, 2026. Costs come from the Bioconductor AWS account's Cost Explorer data and the Cloudflare account's
+billing usage, collected daily since October 2026 and backfilled to September 2025. The
+Cloudflare figure for the site is an estimate from its share of storage, Worker requests,
+storage reads and logging, at Cloudflare's list prices. Traffic numbers come from the site's
+request logs, with clients grouped by a first-version rule set; distinct addresses are counted
+from salted hashes, and an address is not a person. Before-and-after response times compare
+CloudFront's logged time to first byte with the Worker's logged time to answer, which measure
+nearly but not exactly the same thing. More on how the site works:
+[How bioconductor.org works](https://seandavi.github.io/bioc-infrastructure/how-it-works.html?utm_source=biocblog&utm_medium=blog&utm_campaign=website-cloudflare),
+[the edge cache](https://seandavi.github.io/bioc-infrastructure/cache.html?utm_source=biocblog&utm_medium=blog&utm_campaign=website-cloudflare),
+and [one day of traffic](https://seandavi.github.io/bioc-infrastructure/traffic-2026-09-30.html?utm_source=biocblog&utm_medium=blog&utm_campaign=website-cloudflare).
+
+Figures are generated by
+[`communications/figures/make_figures.py`](https://github.com/seandavi/bioc-infrastructure/blob/main/packages/docs/communications/figures/make_figures.py).
