@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 755" width="1500" height="755" role="img" aria-label="Before and after. Before September 28, 2026, requests went to Amazon CloudFront, which passed anything it had not cached to one web server on AWS with one disk; older releases were redirected to the OSN archive. Since then, requests go to Cloudflare&#x27;s network, where a small program (a Worker) picks the file for each request from R2 storage holding every release, 7.8 million files and 5.35 TB. New packages are copied in hourly, and website pages are built from GitHub on every change.">
+<title>Before and after. Before September 28, 2026, requests went to Amazon CloudFront, which passed anything it had not cached to one web server on AWS with one disk; older releases were redirected to the OSN archive. Since then, requests go to Cloudflare&#x27;s network, where a small program (a Worker) picks the file for each request from R2 storage holding every release, 7.8 million files and 5.35 TB. New packages are copied in hourly, and website pages are built from GitHub on every change.</title>
+<defs><marker id="ah-MUTED" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5a6c"/></marker><marker id="ah-BLUE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f7fc4"/></marker><marker id="ah-GREEN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8f17"/></marker><marker id="ah-AMBER" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b87a00"/></marker><marker id="ah-CORAL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc4733"/></marker><marker id="ah-VIOLET" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6e4fd0"/></marker></defs>
+<text x="30" y="40" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#b87a00" font-weight="700" text-anchor="start" xml:space="preserve">BEFORE: UNTIL SEPTEMBER 28, 2026</text>
+<rect x="30" y="65" width="230" height="110" rx="12" fill="#4a5a6c1a" stroke="#4a5a6c" stroke-width="2"/>
+<text x="46" y="95" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" fill="#14202e" font-weight="650" text-anchor="start" xml:space="preserve">You</text>
+<text x="46" y="125" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">a web browser,</text>
+<text x="46" y="147" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">or R installing</text>
+<text x="46" y="169" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">a package</text>
+<rect x="370" y="65" width="330" height="110" rx="12" fill="#b87a001a" stroke="#b87a00" stroke-width="2"/>
+<text x="386" y="95" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" fill="#14202e" font-weight="650" text-anchor="start" xml:space="preserve">Amazon CloudFront</text>
+<text x="386" y="125" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">a delivery network that</text>
+<text x="386" y="147" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">keeps copies of popular</text>
+<text x="386" y="169" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">files near you</text>
+<rect x="810" y="65" width="330" height="110" rx="12" fill="#b87a001a" stroke="#b87a00" stroke-width="2"/>
+<text x="826" y="95" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" fill="#14202e" font-weight="650" text-anchor="start" xml:space="preserve">One web server</text>
+<text x="826" y="125" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">master.bioconductor.org</text>
+<text x="826" y="147" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">on Amazon (AWS), with</text>
+<text x="826" y="169" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">one disk behind it</text>
+<rect x="810" y="215" width="330" height="90" rx="12" fill="#b87a001a" stroke="#b87a00" stroke-width="2"/>
+<text x="826" y="245" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" fill="#14202e" font-weight="650" text-anchor="start" xml:space="preserve">OSN archive</text>
+<text x="826" y="275" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">older releases, reached</text>
+<text x="826" y="297" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">by a redirect</text>
+<path d="M260,120 L365,120" fill="none" stroke="#b87a00" stroke-width="2.2" marker-end="url(#ah-AMBER)"/>
+<path d="M700,120 L805,120" fill="none" stroke="#b87a00" stroke-width="2.2" marker-end="url(#ah-AMBER)"/>
+<rect x="707.73" y="82.0" width="88.54" height="26" rx="6" fill="#ffffff" stroke="#b87a00" stroke-width="1"/>
+<text x="752" y="100.0" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#b87a00" font-weight="500" text-anchor="middle" xml:space="preserve">on a miss</text>
+<path d="M145,175 L145,260 L805,260" fill="none" stroke="#b87a00" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#ah-AMBER)"/>
+<rect x="337.07" y="247.0" width="265.86" height="26" rx="6" fill="#ffffff" stroke="#b87a00" stroke-width="1"/>
+<text x="470" y="265.0" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#b87a00" font-weight="500" text-anchor="middle" xml:space="preserve">old releases: &quot;look over there&quot;</text>
+<text x="1180" y="100" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">Every file the delivery</text>
+<text x="1180" y="122" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">network lacked was read</text>
+<text x="1180" y="144" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">from that one disk.</text>
+<line x1="30" y1="340" x2="1470" y2="340" stroke="#4a5a6c" stroke-width="1" stroke-dasharray="3 6"/>
+<text x="30" y="380" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#1f7fc4" font-weight="700" text-anchor="start" xml:space="preserve">AFTER: SINCE SEPTEMBER 28, 2026</text>
+<rect x="30" y="405" width="230" height="110" rx="12" fill="#4a5a6c1a" stroke="#4a5a6c" stroke-width="2"/>
+<text x="46" y="435" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" fill="#14202e" font-weight="650" text-anchor="start" xml:space="preserve">You</text>
+<text x="46" y="465" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">a web browser,</text>
+<text x="46" y="487" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">or R installing</text>
+<text x="46" y="509" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">a package</text>
+<rect x="370" y="405" width="330" height="110" rx="12" fill="#1f7fc41a" stroke="#1f7fc4" stroke-width="2"/>
+<text x="386" y="435" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" fill="#14202e" font-weight="650" text-anchor="start" xml:space="preserve">Cloudflare&#x27;s network</text>
+<text x="386" y="465" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">data centers worldwide;</text>
+<text x="386" y="487" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">each keeps copies of</text>
+<text x="386" y="509" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">what its region asks for</text>
+<rect x="810" y="405" width="300" height="110" rx="12" fill="#1f7fc41a" stroke="#1f7fc4" stroke-width="2"/>
+<text x="826" y="435" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" fill="#14202e" font-weight="650" text-anchor="start" xml:space="preserve">A small program</text>
+<text x="826" y="465" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">runs inside that network</text>
+<text x="826" y="487" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">(a Worker) and picks the</text>
+<text x="826" y="509" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">file for each request</text>
+<rect x="1190" y="405" width="280" height="110" rx="12" fill="#1f7fc41a" stroke="#1f7fc4" stroke-width="2"/>
+<text x="1206" y="435" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" fill="#14202e" font-weight="650" text-anchor="start" xml:space="preserve">Storage (R2)</text>
+<text x="1206" y="465" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">every release,</text>
+<text x="1206" y="487" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">7.8 million files,</text>
+<text x="1206" y="509" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">5.35 TB</text>
+<path d="M260,460 L365,460" fill="none" stroke="#1f7fc4" stroke-width="2.2" marker-end="url(#ah-BLUE)"/>
+<path d="M700,460 L805,460" fill="none" stroke="#1f7fc4" stroke-width="2.2" marker-end="url(#ah-BLUE)"/>
+<rect x="707.73" y="422.0" width="88.54" height="26" rx="6" fill="#ffffff" stroke="#1f7fc4" stroke-width="1"/>
+<text x="752" y="440.0" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#1f7fc4" font-weight="500" text-anchor="middle" xml:space="preserve">on a miss</text>
+<path d="M1110,460 L1185,460" fill="none" stroke="#1f7fc4" stroke-width="2.2" marker-end="url(#ah-BLUE)"/>
+<rect x="810" y="580" width="300" height="90" rx="12" fill="#4f8f171a" stroke="#4f8f17" stroke-width="2"/>
+<text x="826" y="610" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" fill="#14202e" font-weight="650" text-anchor="start" xml:space="preserve">New packages</text>
+<text x="826" y="640" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">copied every hour from</text>
+<text x="826" y="662" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">the old server</text>
+<rect x="1190" y="580" width="280" height="90" rx="12" fill="#4f8f171a" stroke="#4f8f17" stroke-width="2"/>
+<text x="1206" y="610" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" fill="#14202e" font-weight="650" text-anchor="start" xml:space="preserve">Website pages</text>
+<text x="1206" y="640" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">built from GitHub on</text>
+<text x="1206" y="662" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">every change</text>
+<path d="M1110,625 L1150,625 L1150,540 L1260,540 L1260,520" fill="none" stroke="#4f8f17" stroke-width="2.2" marker-end="url(#ah-GREEN)"/>
+<path d="M1330,580 L1330,520" fill="none" stroke="#4f8f17" stroke-width="2.2" marker-end="url(#ah-GREEN)"/>
+<text x="30" y="735" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#4a5a6c" font-weight="700" text-anchor="start" xml:space="preserve">LEGEND</text>
+<line x1="120" y1="730" x2="160" y2="730" stroke="#b87a00" stroke-width="3"/>
+<text x="168" y="735" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#14202e" font-weight="400" text-anchor="start" xml:space="preserve">the old setup on AWS</text>
+<line x1="460" y1="730" x2="500" y2="730" stroke="#1f7fc4" stroke-width="3"/>
+<text x="508" y="735" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#14202e" font-weight="400" text-anchor="start" xml:space="preserve">serving today, on Cloudflare</text>
+<line x1="800" y1="730" x2="840" y2="730" stroke="#4f8f17" stroke-width="3"/>
+<text x="848" y="735" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#14202e" font-weight="400" text-anchor="start" xml:space="preserve">how new content arrives</text>
+</svg>

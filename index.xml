@@ -10,7 +10,121 @@
 <atom:link href="https://blog.bioconductor.org/index.xml" rel="self" type="application/rss+xml"/>
 <description>A blog for the Bioconductor community!</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 06 Jan 2027 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>A new front door for bioconductor.org</title>
+  <dc:creator>Sean Davis</dc:creator>
+  <link>https://blog.bioconductor.org/posts/2027-01-06-bioconductor-org-on-cloudflare/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>If you have installed a Bioconductor package or opened a page on bioconductor.org since the end of September, you used a new system. On September 28, 2026, the site moved from Amazon Web Services to Cloudflare. Package files, build reports and web pages now come from Cloudflare’s network and its storage service, R2, instead of from a single web server sitting behind Amazon’s delivery network. The addresses didn’t change, <code>BiocManager::install()</code> didn’t change, and if we did our job, you didn’t notice.</p>
+<p>This is the first of several posts about a larger reorganization of the infrastructure behind Bioconductor: how packages are built, checked, published and served. I’m starting with the website because it is the part everyone touches, and because it is done.</p>
+<section id="how-it-used-to-work" class="level2">
+<h2 class="anchored" data-anchor-id="how-it-used-to-work">How it used to work</h2>
+<p>For years, bioconductor.org was a well-run, conventional setup. One web server on AWS, <code>master.bioconductor.org</code>, held every file: the pages, the package repositories, the build reports. In front of it sat Amazon CloudFront, a content delivery network that keeps copies of popular files in data centers around the world so that most requests never reach the server at all. Older releases had moved to the Open Storage Network (OSN), and the server sent anyone asking for them there with a redirect.</p>
+<div id="fig-before-after" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two diagrams. Before September 28, 2026: you, in a web browser or in R, reach Amazon CloudFront, which passes anything it has not cached to one web server on AWS with one disk behind it; requests for older releases are redirected to the OSN archive. After: you reach Cloudflare's network, whose data centers keep copies of what their region asks for; on a miss, a small program running inside that network (a Worker) picks the file from R2 storage, which holds every release, 7.8 million files and 5.35 TB. New packages are copied into storage every hour from the old server, and website pages are built from GitHub on every change.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-before-after-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="figures/before-after.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: bioconductor.org before and after September 28, 2026. Amber is the old setup on AWS, blue is how requests are served today, and green is how new content arrives."><img src="https://blog.bioconductor.org/posts/2027-01-06-bioconductor-org-on-cloudflare/figures/before-after.svg" class="img-fluid figure-img" alt="Two diagrams. Before September 28, 2026: you, in a web browser or in R, reach Amazon CloudFront, which passes anything it has not cached to one web server on AWS with one disk behind it; requests for older releases are redirected to the OSN archive. After: you reach Cloudflare's network, whose data centers keep copies of what their region asks for; on a miss, a small program running inside that network (a Worker) picks the file from R2 storage, which holds every release, 7.8 million files and 5.35 TB. New packages are copied into storage every hour from the old server, and website pages are built from GitHub on every change."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-before-after-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: bioconductor.org before and after September 28, 2026. Amber is the old setup on AWS, blue is how requests are served today, and green is how new content arrives.
+</figcaption>
+</figure>
+</div>
+<p>That design served the project well, and it is still how a lot of the web works. Its weak point was the one disk. Everything CloudFront didn’t have cached was read from it, and in 2026 the traffic that hurt was not people. Crawlers walked the long tail of the site, the build reports and lecture videos and old package pages, and every one of those requests was a fresh read. The second issue was the bill. Delivery networks charge for the data they send, and a package repository’s whole job is sending data.</p>
+</section>
+<section id="what-we-built" class="level2">
+<h2 class="anchored" data-anchor-id="what-we-built">What we built</h2>
+<p>The new design has three pieces, and none of them is a server we run.</p>
+<p>Your request goes to the nearest of Cloudflare’s data centers, and in one day of traffic we saw requests arrive through 256 of them. If that data center has a copy of the file, it answers straight away. If not, a small program called a Worker, which runs inside Cloudflare’s network rather than on a machine of ours, works out which file the address means and reads it from R2, Cloudflare’s object storage. The Worker carries the logic that used to live in the web server’s configuration: hundreds of redirects, the short package URLs like <code>bioconductor.org/packages/limma</code>, and the <code>release</code> and <code>devel</code> aliases that point at the current version numbers.</p>
+<p>R2 holds everything, current and archived releases alike: 7.8 million files, 5.35 TB. Older releases are served from the same storage as the current one, so the redirect to OSN is gone for anyone downloading an old package.</p>
+<p>Content arrives on two paths. New packages are still produced by the existing build system and land on the old server; every hour, a job copies whatever changed into R2 and clears exactly those files from Cloudflare’s caches. The website pages are built from their source on GitHub whenever something changes, and each build is stored as its own complete snapshot. The site serves whichever snapshot a single pointer names, so publishing a new version of the site, or going back to the previous one, means changing that pointer. Every proposed change also gets its own preview copy of the site before anyone merges it.</p>
+</section>
+<section id="caching-keep-copies-clear-them-when-things-change" class="level2">
+<h2 class="anchored" data-anchor-id="caching-keep-copies-clear-them-when-things-change">Caching: keep copies, clear them when things change</h2>
+<p>Most of the speed of a site like this comes from not doing work twice. Each data center keeps its own copy of what its region asks for, and a copy stays until something changes. When a package is updated, the hourly job clears that package’s files everywhere, so the next request reads the new version. Pages from the site build are stored per snapshot, so a new build brings fresh pages without clearing anything.</p>
+<div id="fig-request-path" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A request goes to the nearest data center, which checks whether it has a copy; each data center keeps its own. Yes: answered at once, 62% of requests and 98% of package-index requests. No: read from R2 storage, 34% of requests, and a copy is kept for the next person; R2 charges nothing for data sent out. When a package changes, the hourly copy clears just those files everywhere, so the next request reads the new file.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-request-path-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="figures/request-path.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: How a request is answered. Shares of all requests from November 17 to December 16, 2026; the remaining 4% are redirects and partial downloads."><img src="https://blog.bioconductor.org/posts/2027-01-06-bioconductor-org-on-cloudflare/figures/request-path.svg" class="img-fluid figure-img" alt="A request goes to the nearest data center, which checks whether it has a copy; each data center keeps its own. Yes: answered at once, 62% of requests and 98% of package-index requests. No: read from R2 storage, 34% of requests, and a copy is kept for the next person; R2 charges nothing for data sent out. When a package changes, the hourly copy clears just those files everywhere, so the next request reads the new file."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-request-path-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: How a request is answered. Shares of all requests from November 17 to December 16, 2026; the remaining 4% are redirects and partial downloads.
+</figcaption>
+</figure>
+</div>
+<p>Over the last 30 days, 62% of all requests were answered from a nearby copy. For the files that matter most to installs, it is higher. <code>PACKAGES</code> and <code>VIEWS</code>, the indexes that R reads every time it installs something, come from the cache 98% of the time and the home page 99%, about the same as under CloudFront. Package landing pages, the long tail of more than 2,400 software packages plus annotation and experiment data, do better than before: 34% from the cache, up from 9% under CloudFront.</p>
+</section>
+<section id="faster-where-it-counts" class="level2">
+<h2 class="anchored" data-anchor-id="faster-where-it-counts">Faster where it counts</h2>
+<p>The biggest speed gain is in what goes over the wire. The new site compresses everything it sends, including the repository indexes. The software repository’s <code>PACKAGES</code> file is 1.0 MB, and it now travels as 253 KB; <code>VIEWS</code> goes from 5.6 MB to 1.4 MB. R fetches these on every install, so every user downloads a quarter as much for the same answer, which matters most on slow or metered connections. The site also speaks HTTP/2 and HTTP/3, the newer versions of the web’s protocol that fetch many small files over one connection. A performance audit in July 2026 measured the old site answering only over HTTP/1.1.</p>
+<p>For package downloads, the time Cloudflare takes to start answering is as good as before or better. Over a week in December, the median for a current software package tarball was 20 milliseconds, against 29 milliseconds over a comparable week in September under CloudFront. Measured the same way, the median for the package indexes and the home page is 7 to 12 milliseconds.</p>
+<p>It has also been reliable. Of 456 million requests between September 29 and December 16, 0.006% ended in a server error, about six in every hundred thousand.</p>
+</section>
+<section id="what-it-costs" class="level2">
+<h2 class="anchored" data-anchor-id="what-it-costs">What it costs</h2>
+<p>This is the part I was most curious to measure rather than estimate. We now record both providers’ bills day by day, so the comparison below is from the bills, not from a price list.</p>
+<div id="fig-costs" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Bar chart of the monthly cost of serving bioconductor.org from October 2025 to November 2026. Amazon CloudFront plus its firewall, AWS WAF, cost between about $1,230 and $2,850 a month, $1,995 on average over the twelve months before the switch. After the switch on September 28, 2026, the AWS charge is $41 a month for the firewall, plus an estimated $180 a month on Cloudflare, about $220 in total.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-costs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="figures/costs.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Monthly cost of serving bioconductor.org. Amber bars are what AWS billed for CloudFront and its firewall (AWS WAF). The blue bars after the switch are an estimate of the Cloudflare share, explained below."><img src="https://blog.bioconductor.org/posts/2027-01-06-bioconductor-org-on-cloudflare/figures/costs.svg" class="img-fluid figure-img" alt="Bar chart of the monthly cost of serving bioconductor.org from October 2025 to November 2026. Amazon CloudFront plus its firewall, AWS WAF, cost between about $1,230 and $2,850 a month, $1,995 on average over the twelve months before the switch. After the switch on September 28, 2026, the AWS charge is $41 a month for the firewall, plus an estimated $180 a month on Cloudflare, about $220 in total."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-costs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Monthly cost of serving bioconductor.org. Amber bars are what AWS billed for CloudFront and its firewall (AWS WAF). The blue bars after the switch are an estimate of the Cloudflare share, explained below.
+</figcaption>
+</figure>
+</div>
+<p>In the twelve months before the switch, CloudFront and the firewall in front of it cost Bioconductor $1,995 a month on average, and the trend was up: August and September 2026 were $2,645 and $2,854. CloudFront billed $54 to $73 a day in the last week of September. The day after the switch it billed 86 cents, and it has been close to zero since. The firewall line fell from about $230 a month to $41.</p>
+<p>On the Cloudflare side, the domain is on the free plan, and the paid pieces are R2 storage, at about $80 a month for 5.35 TB, plus per-request charges for the Worker, storage reads and request logging. Those come to roughly $180 a month. That figure is an estimate, because the Cloudflare account also runs other projects and its bill isn’t split by site. The largest reason it is so low is that R2 charges nothing for data sent out, and sending data out was most of what CloudFront billed for.</p>
+<p>So serving bioconductor.org went from about $2,000 a month to about $220, a saving on the order of $21,000 a year. The old server still runs, because it is still where the build system publishes packages, and its cost is not in these numbers. Retiring it is the subject of a later post.</p>
+</section>
+<section id="who-visits" class="level2">
+<h2 class="anchored" data-anchor-id="who-visits">Who visits</h2>
+<p>Cloudflare’s logs give us one record for every request, and they come with something we didn’t have before: enough detail to tell R from browsers, and browsers from crawlers pretending to be browsers.</p>
+<div id="fig-traffic-mix" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Bar chart of average requests per day from November 17 to December 16, 2026, 5.69 million in total: R and other package tools 2.03 million, web browsers 1.61 million, other automated clients 1.00 million, search engines 0.46 million, mirrors 0.23 million, automated testing 0.12 million, AI crawlers 0.12 million, unknown 0.11 million, uptime monitors 0.03 million.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-traffic-mix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="figures/traffic-mix.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Average requests per day by type of client, November 17 to December 16, 2026. “Web browsers” counts anything that looks like a browser, which includes some crawlers in disguise."><img src="https://blog.bioconductor.org/posts/2027-01-06-bioconductor-org-on-cloudflare/figures/traffic-mix.svg" class="img-fluid figure-img" alt="Bar chart of average requests per day from November 17 to December 16, 2026, 5.69 million in total: R and other package tools 2.03 million, web browsers 1.61 million, other automated clients 1.00 million, search engines 0.46 million, mirrors 0.23 million, automated testing 0.12 million, AI crawlers 0.12 million, unknown 0.11 million, uptime monitors 0.03 million."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-traffic-mix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Average requests per day by type of client, November 17 to December 16, 2026. “Web browsers” counts anything that looks like a browser, which includes some crawlers in disguise.
+</figcaption>
+</figure>
+</div>
+<p>bioconductor.org answers about 5.7 million requests a day from about 600,000 distinct addresses, and over the past 80 days requests came from more than 230 countries and territories. The busiest single day so far was November 17, with 10.3 million requests. R and the tools around it are the largest group, at about 2 million requests a day. Since the switch the site has served 456 million requests and about 690 TB of data.</p>
+<p>The logs paid for themselves on the first evening. Within an hour of the switch, we could see that 75% of all requests came from one crawler on two cloud networks in Singapore, rotating through 1,130 addresses and posing as Chrome on a Mac. It was caught in a loop created by a redirect rule we had carried over from the old site, generating new addresses faster than it could fetch them. We removed the redirect and added one narrow firewall rule, and by 22:34 UTC that night its traffic was down from thousands of requests a minute to nearly none. The old site almost certainly had the same visitor. We just couldn’t see it.</p>
+</section>
+<section id="whats-next" class="level2">
+<h2 class="anchored" data-anchor-id="whats-next">What’s next</h2>
+<p>The website was the first step because it was the most visible and the most self-contained. The rest of the work is about what feeds it: a package registry that tracks every build and publication, new build and check reports, Linux binaries, and eventually retiring the old server once nothing depends on it. I’ll write about each of those as they land.</p>
+<p>If you run a mirror, maintain a package, or have noticed anything that looks different on the site, I’d like to hear from you, on the <a href="https://support.bioconductor.org">Bioconductor support site</a>, on Slack, or as an <a href="https://github.com/seandavi/bioc-infrastructure/issues">issue</a>. And if your project has made a similar move, I’d be curious how your numbers compare.</p>
+</section>
+<section id="acknowledgements" class="level2">
+<h2 class="anchored" data-anchor-id="acknowledgements">Acknowledgements</h2>
+<p>None of this would have worked without the people who know Bioconductor’s infrastructure far better than I do. Andres Wokaty and Lori Kern of the Bioconductor core team run the build system and the package repositories that this site serves, and the move depended on their knowledge of how the old setup worked and their patience with my questions. Vince Carey supported the project from the start. Jeroen Ooms’s <a href="https://r-universe.dev">r-universe</a> builds most of the package binaries that bioconductor.org distributes, and his work is a large part of what makes the rest of this reorganization possible.</p>
+</section>
+<section id="sources-and-notes" class="level2">
+<h2 class="anchored" data-anchor-id="sources-and-notes">Sources and notes</h2>
+<p>All numbers are as of December 17, 2026. Costs come from the Bioconductor AWS account’s Cost Explorer data and the Cloudflare account’s billing usage, collected daily since October 2026 and backfilled to September 2025. The Cloudflare figure for the site is an estimate from its share of storage, Worker requests, storage reads and logging, at Cloudflare’s list prices. Traffic numbers come from the site’s request logs, with clients grouped by a first-version rule set; distinct addresses are counted from salted hashes, and an address is not a person. Before-and-after response times compare CloudFront’s logged time to first byte with the Worker’s logged time to answer, which measure nearly but not exactly the same thing. More on how the site works: <a href="https://seandavi.github.io/bioc-infrastructure/how-it-works.html?utm_source=biocblog&amp;utm_medium=blog&amp;utm_campaign=website-cloudflare">How bioconductor.org works</a>, <a href="https://seandavi.github.io/bioc-infrastructure/cache.html?utm_source=biocblog&amp;utm_medium=blog&amp;utm_campaign=website-cloudflare">the edge cache</a>, and <a href="https://seandavi.github.io/bioc-infrastructure/traffic-2026-09-30.html?utm_source=biocblog&amp;utm_medium=blog&amp;utm_campaign=website-cloudflare">one day of traffic</a>.</p>
+<p>Figures are generated by <a href="https://github.com/seandavi/bioc-infrastructure/blob/main/packages/docs/communications/figures/make_figures.py"><code>communications/figures/make_figures.py</code></a>.</p>
+
+
+</section>
+
+<p>
+© 2026 Bioconductor. Content is published under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons CC-BY-4.0 License</a> for the text and <a href="https://opensource.org/licenses/BSD-3-Clause">BSD 3-Clause License</a> for any code. | <a href="https://www.r-bloggers.com">R-Bloggers</a>
+</p> ]]></description>
+  <category>infrastructure</category>
+  <category>bioconductor.org</category>
+  <guid>https://blog.bioconductor.org/posts/2027-01-06-bioconductor-org-on-cloudflare/</guid>
+  <pubDate>Wed, 06 Jan 2027 00:00:00 GMT</pubDate>
+  <media:content url="https://blog.bioconductor.org/posts/2027-01-06-bioconductor-org-on-cloudflare/figures/before-after.svg" medium="image" type="image/svg+xml"/>
+</item>
 <item>
   <title>Making the Most of Your Outreachy Contribution Phase: Lessons from BugSigDB Interns</title>
   <dc:creator>Svetlana Ugarcina Perovic</dc:creator>
@@ -353,7 +467,7 @@ My journey with Bioconductor began a few years ago as a user of its packages whi
 </section>
 <section id="how-the-translation-system-works" class="level2">
 <h2 class="anchored" data-anchor-id="how-the-translation-system-works">How the translation system works</h2>
-<div id="fig-translation-workflow" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Workflow diagram: English lesson prose either reuses matching translation memory or is translated locally by PLaMo using a glossary and context. Protected code and lesson markup bypass generation. The reassembled lessons undergo structure checks, community review and a build. Reviewed corrections are saved to translation memory.">
+<div id="fig-translation-workflow" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Workflow diagram: English lesson prose either reuses matching translation memory or is translated locally by PLaMo using a glossary and context. Protected code and lesson markup bypass generation. The reassembled lessons undergo structure checks, community review and a build. Reviewed corrections are saved to translation memory." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-translation-workflow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="https://blog.bioconductor.org/posts/2026-11-13-ai-translation/translation-workflow.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Workflow diagram: English lesson prose either reuses matching translation memory or is translated locally by PLaMo using a glossary and context. Protected code and lesson markup bypass generation. The reassembled lessons undergo structure checks, community review and a build. Reviewed corrections are saved to translation memory." width="1200">
@@ -1022,577 +1136,6 @@ See the announcement here: <a href="https://lnkd.in/p/emAWMGX">https://lnkd.in/p
   <guid>https://blog.bioconductor.org/posts/2026-09-30-BioC2026-recap/</guid>
   <pubDate>Wed, 30 Sep 2026 00:00:00 GMT</pubDate>
   <media:content url="https://blog.bioconductor.org/posts/2026-09-30-BioC2026-recap/media/bioc2026_groupshot.jpg" medium="image" type="image/jpeg" height="108" width="144"/>
-</item>
-<item>
-  <title>BiocJobs: declaring dispatchable jobs inside Bioconductor packages</title>
-  <dc:creator>Alexandru Mahmoud</dc:creator>
-  <dc:creator>Lindsay V. Clark</dc:creator>
-  <dc:creator>Taylor Firman</dc:creator>
-  <link>https://blog.bioconductor.org/posts/2026-08-21-biocjobs/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-<section id="the-gap" class="level2">
-<h2 class="anchored" data-anchor-id="the-gap">The gap</h2>
-<p>Much of what Bioconductor packages do is interactive and exploratory, and rightly belongs in an R session. But some of it is <em>batch-shaped</em>: a well-defined analysis with file inputs, file outputs, and a handful of parameters. Differential expression, normalisation, peak calling, amplicon denoising, quantification import. None of these need a human in the loop once the parameters are chosen, and this project targets that subset.</p>
-<p>Yet every workflow system that wants to offer one of these analyses today needs a <strong>hand-written wrapper</strong>: Galaxy, Nextflow, engines for CWL (Common Workflow Language) and WDL (Workflow Description Language), cloud batch services. Those wrappers are usually maintained by someone who is <em>not</em> the package author, and they drift out of sync with the package at every release. The community’s hand-written Galaxy wrappers are excellent, but each one took expert effort to build and takes expert effort to keep current. The long tail of Bioconductor packages will never get that treatment. An earlier post on this blog, <a href="https://blog.bioconductor.org/posts/2025-07-03-bioc-to-galaxy/">Bringing Bioconductor to Galaxy</a>, walks through what writing one of those wrappers by hand actually involves.</p>
-<p>There is an ownership problem underneath the maintenance problem. The person who knows which entry points make sense non-interactively, what the inputs mean, and which parameters actually matter is the <strong>package author</strong>.</p>
-</section>
-<section id="where-this-came-from" class="level2">
-<h2 class="anchored" data-anchor-id="where-this-came-from">Where this came from</h2>
-<p>This is not a new observation, and the framework described here is the result of a long series of conversations rather than a single design session.</p>
-<p>Two of those conversations were decisive. At the <strong>ELIXIR All Hands Meeting in Lyon in early June 2026</strong>, and again at the <strong>Galaxy Community Conference in Clermont-Ferrand later that month</strong>, discussions between Bioconductor and Galaxy people kept converging on the same idea from different directions. There is real and growing appetite for automatically wrapping Bioconductor tools for Galaxy, provided it can be done in a <em>high-quality, developer-driven</em> way rather than as a lowest-common-denominator scrape of function signatures. That qualifier is the whole design constraint. A generated wrapper is only worth having if it is as good as a careful hand-written one, and the way to get there is to have the package author declare the interface deliberately, not have automation scrape it from functions.</p>
-<p>The scope widened during those same discussions. Once an author has declared a job precisely enough to generate a good Galaxy tool, that same declaration should carry most of what a <em>general</em> workflow dispatcher needs. It seemed wasteful to spend the effort and get only Galaxy out of it.</p>
-</section>
-<section id="why-the-ga4gh-task-model-became-the-goal" class="level2">
-<h2 class="anchored" data-anchor-id="why-the-ga4gh-task-model-became-the-goal">Why the GA4GH task model became the goal</h2>
-<p>The design settled on the <a href="https://github.com/ga4gh/task-execution-schemas">GA4GH Task Execution Service (TES)</a> task model as the common denominator.</p>
-<p>TES is small. A task is: some input files staged in, a short sequence of executors, each one a container image plus a command run one after another, some resource requirements, and some output files collected out. That sequence is the only structure TES has. No branching, no fan-out, no data flow between tasks; orchestration is explicitly somebody else’s job. That minimalism is what makes it a good target for package developers. If a unit of analysis can be expressed as a TES task, it can be projected onto a Galaxy tool, a Nextflow process, a WDL task, or a cloud batch submission without rewriting.</p>
-<p>So BiocJobs declarations are shaped around that model, and Galaxy became one target among several rather than the only one.</p>
-</section>
-<section id="what-a-job-looks-like" class="level2">
-<h2 class="anchored" data-anchor-id="what-a-job-looks-like">What a job looks like</h2>
-<p>A package opts in by adding two files under <code>inst/biocjobs/</code>. Nothing else about the package changes: no new imports, no code changes, no build-system requirements. Packages that are inherently interactive simply do not add the directory.</p>
-<p>The first file is the <strong>declaration</strong>: what the job consumes, produces, and exposes. Abridged here from the example DESeq2 spec, which declares two inputs, three outputs and nine options:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">biocjobs</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> </span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"1.0"</span></span>
-<span id="cb1-2"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">name</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> deseq2-differential-expression</span></span>
-<span id="cb1-3"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">package</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> DESeq2</span></span>
-<span id="cb1-4"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">title</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> DESeq2 differential expression</span></span>
-<span id="cb1-5"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">description</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">: </span><span class="ch" style="color: #20794D;
-background-color: null;
-font-style: inherit;">&gt;</span></span>
-<span id="cb1-6">  Runs the canonical DESeq2 workflow on a raw count matrix: size factor and</span>
-<span id="cb1-7">  dispersion estimation, negative-binomial GLM fitting and a Wald test for</span>
-<span id="cb1-8">  one pairwise contrast.</span>
-<span id="cb1-9"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">version</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> </span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"1.0.0"</span></span>
-<span id="cb1-10"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">script</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> scripts/deseq2-differential-expression.R</span></span>
-<span id="cb1-11"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">depends</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> </span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">[</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">apeglm</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">,</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> ashr</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">]</span></span>
-<span id="cb1-12"></span>
-<span id="cb1-13"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">inputs</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span></span>
-<span id="cb1-14"><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">  </span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">-</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> </span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">name</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> counts</span></span>
-<span id="cb1-15"><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">    </span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">format</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> tsv</span></span>
-<span id="cb1-16"><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">    </span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">label</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> Raw count matrix</span></span>
-<span id="cb1-17"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">    help</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">: </span><span class="ch" style="color: #20794D;
-background-color: null;
-font-style: inherit;">&gt;</span></span>
-<span id="cb1-18">      Tab-separated matrix of raw (un-normalized) integer read counts.</span>
-<span id="cb1-19"></span>
-<span id="cb1-20"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">outputs</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span></span>
-<span id="cb1-21"><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">  </span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">-</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> </span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">name</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> results</span></span>
-<span id="cb1-22"><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">    </span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">format</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> tsv</span></span>
-<span id="cb1-23"><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">    </span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">label</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> Differential expression results</span></span>
-<span id="cb1-24"></span>
-<span id="cb1-25"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">options</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span></span>
-<span id="cb1-26"><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">  </span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">-</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> </span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">name</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> shrinkage</span></span>
-<span id="cb1-27"><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">    </span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">type</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> choice</span></span>
-<span id="cb1-28"><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">    </span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">choices</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> </span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">[</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">apeglm</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">,</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> ashr</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">,</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> normal</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">,</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> none</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">]</span></span>
-<span id="cb1-29"><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">    </span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">default</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> apeglm</span></span>
-<span id="cb1-30"><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">    </span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">label</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> Log2 fold change shrinkage</span></span>
-<span id="cb1-31"><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">  </span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">-</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> </span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">name</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> alpha</span></span>
-<span id="cb1-32"><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">    </span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">type</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> float</span></span>
-<span id="cb1-33"><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">    </span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">default</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> </span><span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.1</span></span>
-<span id="cb1-34"><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">    </span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">min</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> </span><span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span></span>
-<span id="cb1-35"><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">    </span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">max</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> </span><span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span></span>
-<span id="cb1-36"><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">    </span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">label</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> FDR threshold</span></span>
-<span id="cb1-37"></span>
-<span id="cb1-38"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">resources</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span></span>
-<span id="cb1-39"><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">  </span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">cpus</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> </span><span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span></span>
-<span id="cb1-40"><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">  </span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">memory_gb</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> </span><span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">4</span></span>
-<span id="cb1-41"></span>
-<span id="cb1-42"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">citations</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span></span>
-<span id="cb1-43"><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">  </span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">-</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> </span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">doi</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">:</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;"> 10.1186/s13059-014-0550-8</span></span></code></pre></div></div>
-<p>The second file is the <strong>script</strong>: plain R, around 130 lines for DESeq2, effectively the analysis script to dispatch. Its first line hands the entire interface over to the declaration:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1">params <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> BiocJobs<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">jobParams</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"DESeq2"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"deseq2-differential-expression"</span>)</span></code></pre></div></div>
-<p>That call parses the command line <em>against the declaration</em>, applying type coercion, defaults, numeric bounds, enumerated choices, required-parameter checks and output directory creation. What is notably absent from the script is any argument parsing, any type checking, and any usage message, handled by the BiocJobs framework. The rest of the file is ordinary analysis code reading <code>params$counts</code>, <code>params$alpha</code> and so on.</p>
-</section>
-<section id="what-comes-out" class="level2">
-<h2 class="anchored" data-anchor-id="what-comes-out">What comes out</h2>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://blog.bioconductor.org/posts/2026-08-21-biocjobs/biocjobs-targets.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Diagram showing two files written by the package author, a job YAML declaration and an R analysis script under inst/biocjobs/, passing through BiocJobs, which validates them and generates four artifacts: a Galaxy tool wrapper XML, a GA4GH TES task template, a Nextflow DSL2 module and a WDL task."></p>
-</figure>
-</div>
-<p>From that one declaration, BiocJobs generates:</p>
-<table class="caption-top table">
-<caption>Artifacts generated from a single BiocJobs declaration</caption>
-<colgroup>
-<col style="width: 22%">
-<col style="width: 78%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Target</th>
-<th>Artifact</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Galaxy</td>
-<td>tool wrapper XML, with typed params, datatypes, tests and citations</td>
-</tr>
-<tr class="even">
-<td>GA4GH TES</td>
-<td>a v1.1 task template, ready to <code>POST</code> to a TES server such as Funnel or TESK, or to a cloud endpoint</td>
-</tr>
-<tr class="odd">
-<td>Nextflow</td>
-<td>a Nextflow DSL2 module with typed inputs, named <code>emit:</code> outputs and a stub block</td>
-</tr>
-<tr class="even">
-<td>WDL</td>
-<td>a 1.0 task with <code>runtime</code> and <code>parameter_meta</code></td>
-</tr>
-</tbody>
-</table>
-<p>Every target launches the same self-locating command, so the artifacts carry no absolute paths and do not drift against the installed package:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><span class="ex" style="color: null;
-background-color: null;
-font-style: inherit;">Rscript</span> <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">-e</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'BiocJobs::execJob("DESeq2", "deseq2-differential-expression")'</span> <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">\</span></span>
-<span id="cb3-2">    <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">--counts</span> counts.tsv <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">--coldata</span> coldata.tsv <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">\</span></span>
-<span id="cb3-3">    <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">--contrast_factor</span> condition <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">--contrast_numerator</span> treated <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">\</span></span>
-<span id="cb3-4">    <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">--contrast_denominator</span> control <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">--alpha</span> 0.05</span></code></pre></div></div>
-</section>
-<section id="first-implementation-at-the-bioc2026-hackathon" class="level2">
-<h2 class="anchored" data-anchor-id="first-implementation-at-the-bioc2026-hackathon">First implementation, at the BioC2026 hackathon</h2>
-<p>The first working implementation was built at the <a href="https://github.com/BiocCodingCollaborations/BiocNA2026_Hackathon">BioC2026 hackathon in Seattle</a> in August 2026, spearheaded by Alexandru Mahmoud, and taken far enough to get a first working example.</p>
-<p><strong>DESeq2</strong> was chosen for this purpose. It is a popular package, batch-shaped, and is already used in many workflow engines, hence having something to compare against after generating the wrappers. A <a href="https://github.com/almahmoud/DESeq2">fork of DESeq2</a> carries the two <code>inst/biocjobs/</code> files a maintainer would add.</p>
-<p>The job itself was run end to end in R against simulated data, 600 genes by 6 samples with 60 planted differentially expressed genes, recovering the planted signal; the same run through the generated command-line path produced byte-identical results. The generated artifacts were then checked with the tooling each ecosystem uses. The Nextflow module passes <code>nextflow lint</code> with zero findings and executes under <code>-stub-run</code> with correct channel and <code>emit:</code> wiring. The WDL task passes <code>miniwdl check</code>. The Galaxy wrapper validates against Galaxy’s official tool XML schema (XSD), and the TES task against the GA4GH TES 1.1 <code>tesTask</code> schema.</p>
-<p>What none of that establishes is whether a generated artifact survives a real workflow run against real data, which is where the next section comes in.</p>
-</section>
-<section id="independent-evaluations" class="level2">
-<h2 class="anchored" data-anchor-id="independent-evaluations">Independent evaluations</h2>
-<p>The most useful outcome from the Hackathon collaboration was an evaluation by Nextflow and WDL users. The WDL evaluation was documented in the <a href="https://github.com/getwilds/wilds-wdl-library/pull/392">WILDS WDL Library</a> which added a <code>run_deseq2_biocjobs</code> task to the <code>ww-deseq2</code> module, calling <code>BiocJobs::execJob()</code> as an alternative to the module’s existing hand-written R script, and ran it against real data. It produced valid results tables, normalised counts and plots.</p>
-<p>The PR was closed rather than merged, with more testing to come in the future.</p>
-<p>Feedback, in the form of GitHub issues, was provided regarding the formatting of the Nextflow module files generated by BiocJobs. Topics to consider include:</p>
-<ul>
-<li>The extent to which we should strive for compatibility with nf-core</li>
-<li>Separate input items vs inputs grouped into tuples, with the latter being useful in multi-sample processing</li>
-<li>Use of the <code>tag</code> directive</li>
-<li>Naming of output files</li>
-</ul>
-<p>As a test from the Bioconductor package developer perspective, an example job was successfully developed for the VariantAnnotation package. The job takes as inputs an indexed VCF, a BED indicating regions of interest, and a list of sample names, and produces a TSV of genotypes reformatted as alternative allele counts.</p>
-</section>
-<section id="a-subproject-per-package-containers" class="level2">
-<h2 class="anchored" data-anchor-id="a-subproject-per-package-containers">A subproject: per-package containers</h2>
-<p>Making a job dispatchable exposes a second problem immediately. A generated wrapper needs an environment containing R, the host package, and the job’s declared dependencies, and the generic Bioconductor container ships none of the analysis packages.</p>
-<p>That pushed out a parallel subproject: a pipeline to <strong>automatically build and host a container per Bioconductor package</strong>, or per group of packages, or per BiocJobs script. Each image would carry one package plus everything it declares (<code>Depends</code>, <code>Imports</code>, <code>LinkingTo</code> and <code>Suggests</code>) so that vignettes, examples and the package’s own tests all run inside it.</p>
-<p>This is not a replacement for the container infrastructure Bioconductor and BioContainers already provide; it builds directly on top of it. Images are layered on the existing Bioconductor base stacks, both the familiar <a href="https://bioconductor.org/help/docker/"><code>bioconductor_docker</code></a> images and the newer <code>bioc2u</code> stack, which installs packages as Debian binaries and so builds far faster. The distinction from what exists today is granularity. Bioconductor publishes broad base images, and <a href="https://biocontainers.pro/">BioContainers</a> publishes per-package images built from the Bioconda recipes; what a dispatched job wants is an image scoped to exactly one package and its full declared dependency closure, tracking the Bioconductor release directly. Longer term, the ambition is to work with BioContainers so that these images are published in their Quay repository alongside the Bioconda-derived ones, since that is where workflow authors already look. Per-package images on GHCR are simply the first target, because they can be built and iterated on without coordination.</p>
-<p>The one image that exists so far, <code>ghcr.io/almahmoud/deseq2:devel</code>, was built ad hoc from the DESeq2 fork, and is what the WDL evaluation described above actually ran against. The work in progress for building all packages lives at <a href="https://github.com/almahmoud/biocpkgcontainers">almahmoud/biocpkgcontainers</a>.</p>
-</section>
-<section id="how-this-was-built" class="level2">
-<h2 class="anchored" data-anchor-id="how-this-was-built">How this was built</h2>
-<p>The design of the specification, meaning what a job declaration contains and what the runtime contract is, came out of the conversations described above and out of a much wider set of them over a longer period.</p>
-<p>In the interest of transparency: the first implementation of the generators, and a first draft of this post, were written with substantial assistance from Claude, in order to get something runnable in front of others quickly. The result is a functioning prototype rather than a finished product, and it still needs a great deal of refinement by human hands.</p>
-</section>
-<section id="this-is-early-and-here-is-what-would-help-if-you-want-to-contribute" class="level2">
-<h2 class="anchored" data-anchor-id="this-is-early-and-here-is-what-would-help-if-you-want-to-contribute">This is early, and here is what would help if you want to contribute</h2>
-<p>BiocJobs is a <strong>work in progress</strong>. The spec is marked version 1.0 but should not be considered stable and should still be expected to change before an actual v1 release. Today it supports single-file inputs only, five option types, and one analysis command per job. Collections, multi-file inputs and a CWL generator are on the roadmap. Nothing here is set in stone, and that is deliberate, so any and all feedback is welcomed.</p>
-<p>Two groups of people could help enormously right now.</p>
-<p><strong>Bioconductor package developers.</strong> The single most valuable contribution is adding a job declaration to your own package. The framework has been validated on exactly one package so far, which is not enough to know whether the specification is expressive enough, whether the format vocabulary covers real use cases, or whether the runtime contract survives contact with analyses structured differently from DESeq2. Every additional package is a test of the design. If a job in your package cannot be expressed in the current spec, that is precisely the feedback needed before a first release.</p>
-<p><strong>Workflow developers.</strong> If you maintain Galaxy tools, Nextflow modules, WDL tasks or <a href="https://nf-co.re/">nf-core</a> pipelines, generated wrappers need to hold up against the standards you already apply by hand. The WILDS evaluation above is a great model: take a generated artifact, try to use it in a real pipeline, and say plainly where it falls short.</p>
-<p>Before a first version is stabilised, the aim is to have job declarations in ten or so packages of different shapes, with the generated artifacts reviewed manually to validate their correctness. If that describes you or your package, open an issue on the <a href="https://github.com/almahmoud/BiocJobs">BiocJobs repository</a> and say which package you have in mind!</p>
-<p>There is also a good opportunity to work on this together in person or remotely. BiocJobs is one of the projects at the <a href="https://github.com/BiocCodingCollaborations/BioFAIR2026_Sprint"><strong>BioFAIR 2026 Workflow Interoperability Sprint</strong></a>, a hybrid event running <strong>15 to 17 September 2026</strong> in Milton Keynes, United Kingdom, which brings together developers from across the Bioconductor, Galaxy, Nextflow, nf-core and WDL ecosystems. If you would like to join, in person or remotely, the sprint repository has the details, and the <code>#biofair2026-workflow-sprint</code> channel on <a href="https://chat.bioconductor.org/">Bioconductor Zulip</a> is where planning happens.</p>
-</section>
-<section id="links" class="level2">
-<h2 class="anchored" data-anchor-id="links">Links</h2>
-<ul>
-<li><strong><a href="https://github.com/almahmoud/BiocJobs">BiocJobs on GitHub</a></strong>, the first implementation, and where to leave feedback as issues</li>
-<li><strong><a href="https://github.com/almahmoud/DESeq2">The DESeq2 fork</a></strong>, used to validate the framework on a first example</li>
-<li><strong><a href="https://github.com/getwilds/wilds-wdl-library/pull/392">The WILDS WDL Library evaluation</a></strong> of the generated WDL</li>
-</ul>
-</section>
-<section id="acknowledgements" class="level2">
-<h2 class="anchored" data-anchor-id="acknowledgements">Acknowledgements</h2>
-<p>The design of this framework came out of a large collaborative network and a great many conversations among researchers worldwide, particularly across the <strong>Bioconductor</strong>, <strong>Galaxy</strong> and <strong>OpenWDL</strong> communities. It would not exist without the people who kept raising these ideas.</p>
-
-
-</section>
-
-<p>
-© 2026 Bioconductor. Content is published under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons CC-BY-4.0 License</a> for the text and <a href="https://opensource.org/licenses/BSD-3-Clause">BSD 3-Clause License</a> for any code. | <a href="https://www.r-bloggers.com">R-Bloggers</a>
-</p> ]]></description>
-  <category>Bioconductor</category>
-  <category>Infrastructure</category>
-  <category>tech-notes</category>
-  <category>hackathon</category>
-  <category>galaxy</category>
-  <guid>https://blog.bioconductor.org/posts/2026-08-21-biocjobs/</guid>
-  <pubDate>Fri, 21 Aug 2026 00:00:00 GMT</pubDate>
-  <media:content url="https://blog.bioconductor.org/posts/2026-08-21-biocjobs/biocjobs-targets.jpg" medium="image" type="image/jpeg" height="76" width="144"/>
 </item>
 </channel>
 </rss>
