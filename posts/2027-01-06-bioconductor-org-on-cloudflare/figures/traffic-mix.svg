@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 520" width="1150" height="520" role="img" aria-label="Who uses bioconductor.org, average requests per day from 2026-11-17 to 2026-12-16, 5.69 million in total: R and other package tools 2.03 million, web browsers 1.61 million, other automated clients 1.00 million, search engines 0.46 million, mirrors 0.23 million, automated testing 0.12 million, AI crawlers 0.12 million, unknown 0.11 million, uptime monitors 0.03 million.">
+<title>Who uses bioconductor.org, average requests per day from 2026-11-17 to 2026-12-16, 5.69 million in total: R and other package tools 2.03 million, web browsers 1.61 million, other automated clients 1.00 million, search engines 0.46 million, mirrors 0.23 million, automated testing 0.12 million, AI crawlers 0.12 million, unknown 0.11 million, uptime monitors 0.03 million.</title>
+<defs><marker id="ah-MUTED" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5a6c"/></marker><marker id="ah-BLUE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f7fc4"/></marker><marker id="ah-GREEN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8f17"/></marker><marker id="ah-AMBER" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b87a00"/></marker><marker id="ah-CORAL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc4733"/></marker><marker id="ah-VIOLET" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6e4fd0"/></marker></defs>
+<text x="330" y="46" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#14202e" font-weight="500" text-anchor="end" xml:space="preserve">R and other package tools</text>
+<rect x="350" y="26" width="669.9" height="30" rx="5" fill="#4f8f17"/>
+<text x="1029.9" y="48" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#4f8f17" font-weight="700" text-anchor="start" xml:space="preserve">2.03M</text>
+<text x="330" y="98" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#14202e" font-weight="500" text-anchor="end" xml:space="preserve">Web browsers</text>
+<rect x="350" y="78" width="531.3000000000001" height="30" rx="5" fill="#1f7fc4"/>
+<text x="891.3000000000001" y="100" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#1f7fc4" font-weight="700" text-anchor="start" xml:space="preserve">1.61M</text>
+<text x="330" y="150" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#14202e" font-weight="500" text-anchor="end" xml:space="preserve">Other automated clients</text>
+<rect x="350" y="130" width="330.0" height="30" rx="5" fill="#4a5a6c"/>
+<text x="690.0" y="152" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#4a5a6c" font-weight="700" text-anchor="start" xml:space="preserve">1.00M</text>
+<text x="330" y="202" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#14202e" font-weight="500" text-anchor="end" xml:space="preserve">Search engines</text>
+<rect x="350" y="182" width="151.8" height="30" rx="5" fill="#6e4fd0"/>
+<text x="511.8" y="204" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#6e4fd0" font-weight="700" text-anchor="start" xml:space="preserve">0.46M</text>
+<text x="330" y="254" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#14202e" font-weight="500" text-anchor="end" xml:space="preserve">Mirrors</text>
+<rect x="350" y="234" width="75.9" height="30" rx="5" fill="#4a5a6c"/>
+<text x="435.9" y="256" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#4a5a6c" font-weight="700" text-anchor="start" xml:space="preserve">0.23M</text>
+<text x="330" y="306" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#14202e" font-weight="500" text-anchor="end" xml:space="preserve">Automated testing (CI)</text>
+<rect x="350" y="286" width="39.6" height="30" rx="5" fill="#4a5a6c"/>
+<text x="399.6" y="308" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#4a5a6c" font-weight="700" text-anchor="start" xml:space="preserve">0.12M</text>
+<text x="330" y="358" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#14202e" font-weight="500" text-anchor="end" xml:space="preserve">AI crawlers</text>
+<rect x="350" y="338" width="39.6" height="30" rx="5" fill="#6e4fd0"/>
+<text x="399.6" y="360" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#6e4fd0" font-weight="700" text-anchor="start" xml:space="preserve">0.12M</text>
+<text x="330" y="410" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#14202e" font-weight="500" text-anchor="end" xml:space="preserve">Unknown</text>
+<rect x="350" y="390" width="36.3" height="30" rx="5" fill="#4a5a6c"/>
+<text x="396.3" y="412" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#4a5a6c" font-weight="700" text-anchor="start" xml:space="preserve">0.11M</text>
+<text x="330" y="462" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#14202e" font-weight="500" text-anchor="end" xml:space="preserve">Uptime monitors</text>
+<rect x="350" y="442" width="9.9" height="30" rx="5" fill="#4a5a6c"/>
+<text x="369.9" y="464" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#4a5a6c" font-weight="700" text-anchor="start" xml:space="preserve">0.03M</text>
+<text x="30" y="500" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">Average requests per day, 2026-11-17 to 2026-12-16. Total: 5.69 million a day.</text>
+</svg>
