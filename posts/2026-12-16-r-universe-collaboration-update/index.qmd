@@ -1,0 +1,61 @@
+---
+title: "Bioconductor R-universe Collaboration Update"
+description: |
+  An update on Bioconductor R-universe collaboration since the April 2026 update. 
+author:
+  - name: Andres Wokaty 
+    url: https://github.com/jwokaty
+date: 2026-12-16
+categories:
+  - Bioconductor
+  - R-universe
+  - Infrastructure
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+
+As we close 2026, we share an update on Bioconductor and R-universe's collaboration
+to modernize Bioconductor's infrastructure by moving package building to R-universe.
+
+## Building data experiments, workflows and books in R-universe
+
+Just before the 3.24 release, R-universe added data experiments, workflows, and
+books to both https://bioc.r-universe.dev (devel) and
+https://bioc-release.r-universe.dev (release). Like software packages, R-universe
+checks workflow packages on all platforms and builds the binaries. 
+
+Both data experiments and books get special treatment in R-universe. Looking at
+an example data experiment package, we see it has a yellow `data package` label
+before the description. Unlike software and workflow packages, only Linux binaries
+appear below the package contributors because R-universe builds and checks them
+on a single OS. Because these packages can be large and Bioconductor only
+distributes the source tarballs for the data experiment packages, it reduces the
+effort on R-universe's system. 
+
+![Unique features for data experiments and books on R-universe package landing pages](media/experiment_annotated.png){fig-alt="GSE142512 1.0.0 at https://bioc-release.r-universe.dev highlighting Linux only binaries; the notice that 'This is a data package. Data packages may be large and do not get checked across all platforms'; and that there are no macOS, Windows, or WASM binaries." fig-align="center"}
+
+As a consequence, the [builds page of R-universe](https://bioc-release.r-universe.dev/builds),
+displays only the results of BiocCheck, `R CMD check` for the source, and `R CMD check` for Linux (arm64 and x86_64), omitting the other OSes.
+
+![A section of the https://bioc-release.r-universe.dev/builds showing a data experiment result](media/builds.png){fig-alt="A section of the https://bioc-release.r-universe.dev/builds showing the result of data experiment package GSE142512 displaying the status for BiocCheck, source, and Linux." fig-align="center"}
+
+## Best Practices
+
+Bioconductor now recommends storing data at trusted publishing platforms, such as
+[Zenodo](https://zenodo.org/) and [Dryad](https://datadryad.org/).
+
+If you must include data in your package, make sure it is necessary, used well,
+compressed, with proper licensing, and includes provenance. In general,
+Bioconductor packages have a 10MB limit, but this can be increased for data
+experiments and books. See the [contribution guidelines](https://contributions.bioconductor.org/)
+for more guidance.
+
+These practices will ensure that Bioconductor packages will have a longer life
+in R-universe.
+
+## Learn more about the transistion
+
+Read about the start of our collaboration  [a common infrastructure to build packages](https://blog.bioconductor.org/posts/2026-04-08-r-universe-collaboration/)
+or about the [new package submission process](https://blog.bioconductor.org/posts/2026-06-15-new-submission-process-with-Runiverse/).
