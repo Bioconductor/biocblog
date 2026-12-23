@@ -4,7 +4,7 @@ author:
   - name: Maria Doyle
 date: 2025-05-29
 categories:
-  - bioconductor
+  - Bioconductor
 image: "zulip-org-logo.svg"
 ---
 

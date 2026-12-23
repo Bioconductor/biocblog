@@ -17,7 +17,7 @@ creative_commons: CC BY
 categories:
   - Metabolomics
   - Mass Spectrometry
-  - Hackathon
+  - hackathon
   - Open Science
 preview: "MLlambrich.jpg"
 ---
