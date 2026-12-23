@@ -10,8 +10,9 @@ author:
     url: https://github.com/seandavi
 date: "2027-01-06"
 categories:
-  - infrastructure
+  - Infrastructure
   - bioconductor.org
+  - Website Redesign
 format:
   html:
     toc: true
