@@ -8,7 +8,7 @@ image-alt: "Diagram of bioconductor.org before and after the move from AWS to Cl
 author:
   - name: Sean Davis
     url: https://github.com/seandavi
-date: "2027-01-06"
+date: "2026-12-18"
 categories:
   - infrastructure
   - bioconductor.org
