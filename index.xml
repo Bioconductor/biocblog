@@ -9,8 +9,8 @@
 <link>https://blog.bioconductor.org/</link>
 <atom:link href="https://blog.bioconductor.org/index.xml" rel="self" type="application/rss+xml"/>
 <description>A blog for the Bioconductor community!</description>
-<generator>quarto-1.11.9</generator>
-<lastBuildDate>Wed, 06 Jan 2027 00:00:00 GMT</lastBuildDate>
+<generator>quarto-1.11.10</generator>
+<lastBuildDate>Fri, 18 Dec 2026 00:00:00 GMT</lastBuildDate>
 <item>
   <title>A new front door for bioconductor.org</title>
   <dc:creator>Sean Davis</dc:creator>
@@ -122,7 +122,7 @@ Figure&nbsp;4: Average requests per day by type of client, November 17 to Decemb
   <category>infrastructure</category>
   <category>bioconductor.org</category>
   <guid>https://blog.bioconductor.org/posts/2027-01-06-bioconductor-org-on-cloudflare/</guid>
-  <pubDate>Wed, 06 Jan 2027 00:00:00 GMT</pubDate>
+  <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
   <media:content url="https://blog.bioconductor.org/posts/2027-01-06-bioconductor-org-on-cloudflare/figures/before-after.svg" medium="image" type="image/svg+xml"/>
 </item>
 <item>
