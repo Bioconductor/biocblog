@@ -1,0 +1,116 @@
+---
+title: "Bioconductor package source is moving to GitHub"
+subtitle: "Rebuilding Bioconductor's infrastructure, part 2"
+description: |
+  Package source code will move from git.bioconductor.org to the bioconductor-source organization on GitHub. What will change for package maintainers, and the one thing to do now.
+image: figures/SyncingPackagesWorkflow.svg
+image-alt: "Diagram of syncing bioconductor package source code before and after the move from git.bioconductor.org to GitHub"
+author:
+  - name: Lori Shepherd-Kern
+    url: https://github.com/lshep
+  - name: Sean Davis
+    url: https://github.com/seandavi
+date: "2026-12-24"
+categories:
+  - Infrastructure
+  - Bioconductor
+  - bioconductor-evolution
+  - Developer Engagement
+  - Policies and Procedures
+format:
+  html:
+    toc: true
+lightbox: true
+---
+
+If you maintain a Bioconductor package, the remote you push to is going to
+change. Bioconductor is moving the source code of its packages from its own git
+server, `git.bioconductor.org`, to a public organization on GitHub,
+[bioconductor-source](https://github.com/bioconductor-source). This post
+explains why, what will happen on the day, and what will be different afterward.
+
+**The switch has not happened yet.** Until the core team tells you otherwise,
+  keep pushing to `git.bioconductor.org`, and don’t use the bioconductor-source
+  repositories. They are only copies for now, and can be weeks behind.
+  
+There is one thing to do today. Log in to
+[BiocCredentials](https://git.bioconductor.org/BiocCredentials/) and check that
+your GitHub username is there. Your access to your package on GitHub will be set
+up from it.
+
+If you use Bioconductor packages but don’t maintain one, nothing changes in how
+you install them.
+
+
+## Why Move
+
+`git.bioconductor.org` is a private git server that runs on an Amazon EC2
+instance, with a tool called gitolite deciding who can push to which package. It
+is also a machine that a small core team has to patch, pay for and keep running,
+and it was due to be rebuilt. Rather than rebuild this server, we have
+decided to move to GitHub, that has the capabilities to do what the server
+does. This lowers the cost  and effort for the Core Team of maintaining separate
+infrastructure. The move also puts the code in the open. You can already clone
+any package from `git.bioconductor.org`, but you can’t open an issue there, or
+fork a package and send its maintainer a pull request. On GitHub, anyone can. It
+also allows a direct connection to Bioconductor builders, reducing time from a
+maintainer push of updated code to building and propagating from days to hours.
+
+
+::: {#fig-syncing-package-workflow}
+![](figures/SyncingPackagesWorkflow.svg){fig-alt="Shows the process of pushing
+changes to a Bioconductor package before and after the switch to GitHub."}
+
+Where you push, and when the push is checked, today and after the switch. Amber goes away, blue is new, and green stays.
+:::
+
+
+## What will happen on transition day
+
+1. `git.bioconductor.org` stops accepting commits.
+2. A final sync brings every repository in bioconductor-source up to date with `git.bioconductor.org`
+3. GitHub sends each maintainer an invitation to collaborate on their packages'
+repositories.
+
+The invitations follow the access list on the current server, matched to the
+GitHub usernames in [BiocCredentials](https://git.bioconductor.org/BiocCredentials/). Please update
+your accounts to include your GitHub username to ensure a smooth
+transition. **GitHub invitations expire after seven days,** so accept yours when
+it arrives.
+
+Then you point your local clone at the new address. If you followed
+Bioconductor’s git instructions, that is the remote called `upstream`; `git
+remote -v` shows what you have. If you also keep your package in a GitHub
+repository of your own, that remote stays as it is. The core team will send
+step-by-step instructions before the switch.
+
+
+## Some checks will come after code push
+
+This is the change that is easiest to miss. Today, the git server looks at your
+commits as you push them. If the version number is wrong or a file is too large,
+the push fails and you see why in your terminal.
+
+After the switch, some of those checks will run later, once the package has been
+built, in a step the core team calls the gatekeeper. It will look at the version
+number, the file sizes, and whether the package built and passed its checks. If
+everything is in order, the new version is distributed through
+`BiocManager::install()` and appears on the package’s page on
+bioconductor.org. If not, it is held back.
+
+So a push that succeeds will no longer mean that everything is fine. If your new
+version doesn’t show up on bioconductor.org, start with the version number and
+the check results.
+
+## Questions
+
+The core team will announce the date and send the instructions to
+maintainers. Please send any questions or concerns to <a
+href="mailto:bioconductorcoreteam@gmail.com">bioconductorcoreteam@gmail.com </a>
+
+## Acknowledgments
+
+The core team is carrying out the transitions. [Part
+1](https://blog.bioconductor.org/posts/2027-01-06-bioconductor-org-on-cloudflare/)
+of this series is about the website written by Sean Davis and Lori Kern has written about the [new
+package submission process](https://blog.bioconductor.org/posts/2026-06-15-new-submission-process-with-Runiverse/).

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 480" width="1520" height="480" role="img" aria-label="Where you push, and when the push is checked. Today: you push to git.bioconductor.org, which refuses a push that breaks a rule; then the package is built and checked, and distributed on bioconductor.org. After the switch: you push to the package&#x27;s repository in the bioconductor-source organization on GitHub; the package is built and checked; a gatekeeper holds back a version that breaks a rule; and the rest are distributed on bioconductor.org.">
+<title>Where you push, and when the push is checked. Today: you push to git.bioconductor.org, which refuses a push that breaks a rule; then the package is built and checked, and distributed on bioconductor.org. After the switch: you push to the package&#x27;s repository in the bioconductor-source organization on GitHub; the package is built and checked; a gatekeeper holds back a version that breaks a rule; and the rest are distributed on bioconductor.org.</title>
+<defs><marker id="ah-MUTED" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5a6c"/></marker><marker id="ah-BLUE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f7fc4"/></marker><marker id="ah-GREEN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8f17"/></marker><marker id="ah-AMBER" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b87a00"/></marker><marker id="ah-CORAL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc4733"/></marker><marker id="ah-VIOLET" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6e4fd0"/></marker></defs>
+<text x="30" y="40" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#b87a00" font-weight="700" text-anchor="start" xml:space="preserve">TODAY</text>
+<rect x="30" y="65" width="240" height="122" rx="12" fill="#4a5a6c1a" stroke="#4a5a6c" stroke-width="2"/>
+<text x="46" y="95" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" fill="#14202e" font-weight="650" text-anchor="start" xml:space="preserve">You</text>
+<text x="46" y="125" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">git push</text>
+<rect x="335" y="65" width="240" height="122" rx="12" fill="#b87a001a" stroke="#b87a00" stroke-width="2"/>
+<text x="351" y="95" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" fill="#14202e" font-weight="650" text-anchor="start" xml:space="preserve">Git server</text>
+<text x="351" y="125" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">git.bioconductor.org:</text>
+<text x="351" y="147" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">refuses a push that</text>
+<text x="351" y="169" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">breaks a rule</text>
+<path d="M270,120 L330,120" fill="none" stroke="#b87a00" stroke-width="2.2" marker-end="url(#ah-AMBER)"/>
+<rect x="640" y="65" width="240" height="122" rx="12" fill="#4f8f171a" stroke="#4f8f17" stroke-width="2"/>
+<text x="656" y="95" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" fill="#14202e" font-weight="650" text-anchor="start" xml:space="preserve">Build and check</text>
+<text x="656" y="125" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">the package is built</text>
+<text x="656" y="147" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">and checked</text>
+<path d="M575,120 L635,120" fill="none" stroke="#b87a00" stroke-width="2.2" marker-end="url(#ah-AMBER)"/>
+<rect x="945" y="65" width="240" height="122" rx="12" fill="#4f8f171a" stroke="#4f8f17" stroke-width="2"/>
+<text x="961" y="95" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" fill="#14202e" font-weight="650" text-anchor="start" xml:space="preserve">bioconductor.org</text>
+<text x="961" y="125" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">what BiocManager</text>
+<text x="961" y="147" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">installs</text>
+<path d="M880,120 L940,120" fill="none" stroke="#4f8f17" stroke-width="2.2" marker-end="url(#ah-GREEN)"/>
+<line x1="30" y1="225" x2="1490" y2="225" stroke="#4a5a6c" stroke-width="1" stroke-dasharray="3 6"/>
+<text x="30" y="265" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#1f7fc4" font-weight="700" text-anchor="start" xml:space="preserve">AFTER THE SWITCH</text>
+<rect x="30" y="290" width="240" height="122" rx="12" fill="#4a5a6c1a" stroke="#4a5a6c" stroke-width="2"/>
+<text x="46" y="320" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" fill="#14202e" font-weight="650" text-anchor="start" xml:space="preserve">You</text>
+<text x="46" y="350" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">git push</text>
+<rect x="335" y="290" width="240" height="122" rx="12" fill="#1f7fc41a" stroke="#1f7fc4" stroke-width="2"/>
+<text x="351" y="320" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" fill="#14202e" font-weight="650" text-anchor="start" xml:space="preserve">GitHub</text>
+<text x="351" y="350" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">the package&#x27;s</text>
+<text x="351" y="372" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">repository in</text>
+<text x="351" y="394" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">bioconductor-source</text>
+<path d="M270,345 L330,345" fill="none" stroke="#1f7fc4" stroke-width="2.2" marker-end="url(#ah-BLUE)"/>
+<rect x="640" y="290" width="240" height="122" rx="12" fill="#4f8f171a" stroke="#4f8f17" stroke-width="2"/>
+<text x="656" y="320" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" fill="#14202e" font-weight="650" text-anchor="start" xml:space="preserve">Build and check</text>
+<text x="656" y="350" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">the package is built</text>
+<text x="656" y="372" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">and checked</text>
+<path d="M575,345 L635,345" fill="none" stroke="#1f7fc4" stroke-width="2.2" marker-end="url(#ah-BLUE)"/>
+<rect x="945" y="290" width="240" height="122" rx="12" fill="#1f7fc41a" stroke="#1f7fc4" stroke-width="2"/>
+<text x="961" y="320" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" fill="#14202e" font-weight="650" text-anchor="start" xml:space="preserve">Gatekeeper</text>
+<text x="961" y="350" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">holds back a version</text>
+<text x="961" y="372" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">that breaks a rule</text>
+<path d="M880,345 L940,345" fill="none" stroke="#4f8f17" stroke-width="2.2" marker-end="url(#ah-GREEN)"/>
+<rect x="1250" y="290" width="240" height="122" rx="12" fill="#4f8f171a" stroke="#4f8f17" stroke-width="2"/>
+<text x="1266" y="320" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" fill="#14202e" font-weight="650" text-anchor="start" xml:space="preserve">bioconductor.org</text>
+<text x="1266" y="350" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">what BiocManager</text>
+<text x="1266" y="372" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#4a5a6c" font-weight="400" text-anchor="start" xml:space="preserve">installs</text>
+<path d="M1185,345 L1245,345" fill="none" stroke="#1f7fc4" stroke-width="2.2" marker-end="url(#ah-BLUE)"/>
+<text x="30" y="460" font-family="'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#4a5a6c" font-weight="700" text-anchor="start" xml:space="preserve">LEGEND</text>
+<line x1="120" y1="455" x2="160" y2="455" stroke="#b87a00" stroke-width="3"/>
+<text x="168" y="460" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#14202e" font-weight="400" text-anchor="start" xml:space="preserve">goes away</text>
+<line x1="310" y1="455" x2="350" y2="455" stroke="#1f7fc4" stroke-width="3"/>
+<text x="358" y="460" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#14202e" font-weight="400" text-anchor="start" xml:space="preserve">new</text>
+<line x1="500" y1="455" x2="540" y2="455" stroke="#4f8f17" stroke-width="3"/>
+<text x="548" y="460" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#14202e" font-weight="400" text-anchor="start" xml:space="preserve">stays</text>
+</svg>
